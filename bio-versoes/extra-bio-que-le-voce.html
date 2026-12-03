@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amanda Moita · IA para o seu negócio</title>
+<meta name="description" content="Cursos, aula gratuita e implementação de IA para o seu negócio, com Amanda Moita.">
+<link rel="canonical" href="https://ig.amandamoita.com.br/">
+<meta property="og:title" content="Amanda Moita · IA para o seu negócio"><meta property="og:description" content="Conheça meus cursos, assista à aula gratuita e trabalhe comigo para implementar IA no seu negócio."><meta property="og:type" content="website"><meta property="og:url" content="https://ig.amandamoita.com.br/"><meta property="og:image" content="https://ig.amandamoita.com.bramanda.jpeg">
+<meta name="theme-color" content="#FCF8F5">
+<script src="/bio/bio.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Design system Amanda Moita, paleta "Pink e vinho": papel com grade milimetrada, títulos em Instrument Serif com
+   uma palavra em itálico, rótulos em caixa alta na cor vinho, pink #D6246E só nos pontos de ação.
+   Toque à mão (Architects Daughter, vinho): uma anotação só, que muda de lugar conforme a escolha.
+   "A bio que lê você": a pessoa toca no que faz, a resposta aparece digitada, o curso certo sobe pro topo
+   e a anotação se redesenha apontando pra ele. Também abre direto por link: ?p=corretor, ?p=arquitetura etc. */
+:root{
+  --papel:#fcf8f5; --superficie:#ffffff; --linho:#f5ece7; --linha:#e7d8d0; --grade:rgba(231,216,208,.55);
+  --tinta:#2a1a1f; --tinta-suave:#6b5459;
+  --vinho:#7a1f3d; --rosa:#d6246e; --rosa-forte:#b81c5c; --rosa-suave:#fce3ee; --rosa-borda:#f4c4d8; --on-rosa:#ffffff;
+  --escuro:#2a1a1f; --linha-escura:#4a333a; --tinta-suave-escura:#c4b0b5; --rotulo-escuro:#f2a3bd;
+  --display:"Instrument Serif","Times New Roman",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mao:"Architects Daughter","Comic Sans MS",cursive;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.5;
+  background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--vinho);outline-offset:3px;border-radius:16px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--tinta);color:var(--papel);padding:10px 14px;border-radius:8px;z-index:5}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:540px;margin:0 auto;padding-block:28px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:26px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.selo{font-weight:700;font-size:.72rem;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--vinho)}
+
+/* Perfil: retrato em janela de arco com o arco pink atrás */
+.profile{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:end}
+.arch{position:relative;width:84px;height:104px;flex-shrink:0}
+.arch::before{content:"";position:absolute;left:8px;top:0;right:-8px;bottom:0;background:var(--rosa);border-radius:42px 42px 0 0}
+.portrait{position:absolute;left:0;top:8px;width:84px;height:96px;border-radius:42px 42px 0 0;object-fit:cover;object-position:50% 22%;background:var(--linho);display:block}
+.who{padding-bottom:4px;display:grid;gap:8px}
+.name{font-family:var(--display);font-weight:400;font-size:2.1rem;letter-spacing:-.01em;line-height:1;margin:0}
+.handle{font-size:.9rem;font-weight:600;color:var(--tinta-suave)}
+.intro{grid-column:1/-1;margin:2px 0 0;font-family:var(--display);font-weight:400;font-size:1.85rem;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.intro i{color:var(--rosa)}
+
+/* Anotação à mão: uma só, que se redesenha onde for usada */
+.nota-mao{font-family:var(--mao);color:var(--vinho);font-size:1.05rem;line-height:1.2;display:flex;align-items:flex-end;gap:6px;margin:0 0 8px 6px}
+.nota-mao svg{width:34px;height:26px;fill:none;stroke:var(--vinho);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;translate:0 6px}
+.nota-mao.desenha span{animation:escreve .7s steps(18,end) both}
+.nota-mao.desenha path{stroke-dasharray:80;animation:traco .5s .55s var(--ease) both}
+@keyframes escreve{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes traco{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+
+/* "O que você faz?" */
+.quiz{background:var(--superficie);border:1px solid var(--linha);border-radius:20px;padding:20px 18px 18px;display:grid;gap:14px}
+.quiz h2{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1;letter-spacing:-.01em;margin:0}
+.quiz h2 i{color:var(--rosa)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .9rem var(--sans);color:var(--tinta);background:var(--papel);border:1px solid var(--linha);border-radius:999px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip svg{width:17px;height:17px;color:var(--vinho);transition:color .2s}
+.chip:hover{border-color:var(--vinho)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--rosa);border-color:var(--rosa);color:var(--on-rosa)}
+.chip[aria-pressed="true"] svg{color:var(--on-rosa)}
+.resposta{display:none;align-items:flex-start;gap:10px;border-top:1px dashed var(--linha);padding-top:14px}
+.resposta.on{display:flex}
+.ia{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--rosa-suave);display:grid;place-items:center}
+.ia i{width:8px;height:8px;border-radius:50%;background:var(--rosa);animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(.55);opacity:.5}}
+.fala{font-size:1rem;font-weight:500;line-height:1.45;min-height:1.45em;margin:0;padding-top:2px}
+.fala b{font-weight:700;color:var(--vinho)}
+.fala .cursor{display:inline-block;width:2px;height:1.05em;background:var(--rosa);vertical-align:-2px;margin-left:2px;animation:pisca .8s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.trocar{display:none;font:600 .8rem var(--sans);color:var(--tinta-suave);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.quiz.escolheu .trocar{display:block}
+
+/* Seções e cartões */
+.label{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}
+.label .count{color:var(--tinta-suave);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lista{display:grid;gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;background:var(--superficie);border:1px solid var(--linha);border-radius:16px;padding:16px;transition:border-color .15s,box-shadow .15s,background .3s,opacity .3s}
+.tile:hover{border-color:var(--vinho);box-shadow:0 10px 24px -14px rgba(42,26,31,.35)}
+.wide{grid-column:1/-1}
+.tile-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--linho);color:var(--vinho);flex-shrink:0;transition:background .3s,color .3s}
+.go{width:18px;height:18px;color:var(--tinta-suave);transition:color .15s}
+.tile:hover .go{color:var(--rosa)}
+.tile h3{font-size:1.02rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+.tile p{margin:0;font-size:.85rem;line-height:1.45;color:var(--tinta-suave)}
+.row{flex-direction:row;align-items:center;gap:14px}
+.row .body{flex:1;min-width:0;display:grid;gap:3px}
+
+/* Curso escolhido: sobe pro topo e vira destaque */
+.badge{display:none;align-items:center;gap:6px;width:fit-content;background:var(--rosa);color:var(--on-rosa);border-radius:99px;padding:5px 10px 5px 8px;margin-bottom:2px}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--on-rosa)}
+.lista .tile.match{background:var(--rosa-suave);border-color:var(--rosa);box-shadow:0 14px 30px -16px rgba(214,36,110,.55);padding:18px 16px}
+.lista .tile.match .badge{display:inline-flex}
+.lista .tile.match .ico{background:var(--rosa);color:var(--on-rosa)}
+.lista .tile.match .go{color:var(--rosa)}
+.lista .tile.match h3{font-size:1.15rem}
+.lista.filtrada .tile:not(.match){opacity:.72}
+.lista.filtrada .tile:not(.match):hover{opacity:1}
+
+/* Aula grátis em destaque: rosa suave + botão pink */
+.free{background:var(--rosa-suave);border-color:var(--rosa-borda);padding:22px 20px 20px;gap:12px}
+.free:hover{border-color:var(--rosa)}
+.free .ico{background:var(--superficie);color:var(--rosa)}
+.pill{display:inline-flex;align-items:center;background:var(--superficie);color:var(--vinho);border-radius:99px;padding:6px 11px;width:fit-content}
+.free h3{font-family:var(--display);font-weight:400;font-size:1.9rem;letter-spacing:-.01em;line-height:1.02;text-wrap:balance}
+.free h3 i{color:var(--rosa)}
+.free p{font-size:.92rem;color:var(--tinta-suave);max-width:40ch}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--rosa);color:var(--on-rosa);border-radius:12px;min-height:52px;padding:0 18px;font-weight:700;font-size:.98rem;margin-top:2px;transition:background .15s}
+.free:hover .cta,.hero:hover .cta{background:var(--rosa-forte)}
+
+/* Destaque escuro com os arcos concêntricos da marca */
+.hero{background:var(--escuro);color:var(--papel);border-color:var(--escuro);padding:24px 22px 22px;gap:14px;overflow:hidden}
+.hero:hover{border-color:var(--escuro)}
+.hero.match{box-shadow:0 0 0 3px var(--rosa)}
+.hero > *{position:relative}
+.hero .selo{color:var(--rotulo-escuro)}
+.hero h2{font-family:var(--display);font-weight:400;font-size:2.35rem;letter-spacing:-.01em;line-height:1;margin:0;text-wrap:balance;max-width:14ch}
+.hero h2 i{color:var(--rotulo-escuro)}
+.hero p{margin:0;color:var(--tinta-suave-escura);font-size:.94rem;max-width:40ch}
+.hero .cta{margin-top:6px}
+.hero > .arcos{position:absolute;right:0;bottom:0;width:150px;height:150px;pointer-events:none}
+.arcos path{fill:none;stroke:var(--linha-escura);stroke-width:3}
+
+.social{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.social a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid var(--linha);background:var(--superficie);border-radius:12px;font-size:.9rem;font-weight:600;color:var(--tinta)}
+.social a svg{color:var(--vinho)}
+.social a:hover{border-color:var(--vinho)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--tinta-suave);border-top:1px solid var(--linha);padding-block:14px 0;font-size:.8rem;font-weight:600}
+footer i{font-family:var(--display);font-size:1.05rem;font-weight:400;color:var(--vinho)}
+
+/* Entrada: os blocos sobem um a um */
+@media(prefers-reduced-motion:no-preference){
+  .entra{animation:sobe .6s var(--ease) both;animation-delay:calc(var(--n,0) * 70ms)}
+  @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media(max-width:350px){.grid{grid-template-columns:1fr}}
+@media(min-width:600px){.wrap{padding-top:44px;gap:30px}.hero{padding:32px 30px 28px}.hero h2{font-size:2.9rem}.name{font-size:2.5rem}.intro{font-size:2.2rem}.quiz{padding:24px 24px 22px}.quiz h2{font-size:2.2rem}.arch{width:96px;height:118px}.arch::before{border-radius:48px 48px 0 0}.portrait{width:96px;height:110px;border-radius:48px 48px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="i-clap" viewBox="0 0 24 24"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10l-.6-3.2a1 1 0 0 1 .8-1.2L17.6 3a1 1 0 0 1 1.2.8L19.3 6.6 4 10zM8.5 4.8l2.2 3.6M13.6 3.9l2.2 3.6"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M4 20V4l16 16zM8 16v-3.5l3.5 3.5zM4 8h2M4 12h2"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M3 18h18M4.5 18a7.5 7.5 0 0 1 15 0M10 10.8V6.5a2 2 0 0 1 4 0v4.3M7.5 12.5 8.6 10M16.5 12.5 15.4 10"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3.5 11a1.5 1.5 0 0 1 1.5 1.5V14h14v-1.5a1.5 1.5 0 1 1 3 0V17a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 3.5 11zM5 18v2M19 18v2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5.2-3.2z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10.5 4 7 3.6 7 5.6S10 7 12 7c2 0 5 .6 5-1.4S13.5 4 12 7z"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.6-5.4 6-5.4s6 2 6 5.4M16 5a3 3 0 0 1 0 6M18 15c2 .6 3 2.2 3 5"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.7A8.2 8.2 0 1 1 8 19z"/><path d="M9 9.2c.2 2.4 2.6 5 5.4 5.5l1.2-1.3-1.9-1-.9.8c-1-.5-2-1.5-2.4-2.5l.8-.9-1-1.9z"/></symbol>
+</svg>
+<a class="skip" href="#ofertas">Ir para os links</a>
+<main class="wrap">
+  <header class="profile entra" style="--n:0">
+    <div class="arch"><img class="portrait" src="amanda.jpeg" width="96" height="110" alt="Amanda Moita"></div>
+    <div class="who">
+      <span class="selo">IA aplicada</span>
+      <h1 class="name">Amanda Moita</h1>
+      <div class="handle">@amandamoita.ia</div>
+    </div>
+    <p class="intro">IA para colocar suas ideias em prática e seu negócio <i>em movimento.</i></p>
+  </header>
+
+  <section class="entra" style="--n:1" aria-labelledby="q-titulo" id="quiz-area" hidden>
+    <p class="nota-mao desenha" id="nota" aria-hidden="true"><span id="nota-texto">toca no que você faz</span><svg viewBox="0 0 34 26"><path d="M2 4c10-2 22 2 26 16M22 15l6 6 3-8"/></svg></p>
+    <div class="quiz" id="quiz">
+      <span class="selo">Feito pra você</span>
+      <h2 id="q-titulo">O que você <i>faz?</i></h2>
+      <div class="chips" role="group" aria-label="Escolha o que você faz">
+        <button class="chip" type="button" data-p="arquitetura" aria-pressed="false"><svg class="i"><use href="#i-ruler"/></svg>Arquitetura</button>
+        <button class="chip" type="button" data-p="corretor" aria-pressed="false"><svg class="i"><use href="#i-house"/></svg>Vendo imóveis</button>
+        <button class="chip" type="button" data-p="obra" aria-pressed="false"><svg class="i"><use href="#i-helmet"/></svg>Toco obra</button>
+        <button class="chip" type="button" data-p="interiores" aria-pressed="false"><svg class="i"><use href="#i-sofa"/></svg>Interiores</button>
+        <button class="chip" type="button" data-p="conteudo" aria-pressed="false"><svg class="i"><use href="#i-clap"/></svg>Crio conteúdo</button>
+        <button class="chip" type="button" data-p="empresa" aria-pressed="false"><svg class="i"><use href="#i-brief"/></svg>Tenho uma empresa</button>
+      </div>
+      <div class="resposta" id="resposta">
+        <span class="ia" aria-hidden="true"><i></i></span>
+        <p class="fala" aria-hidden="true"><span id="fala"></span><span class="cursor"></span></p>
+      </div>
+      <p class="sr" id="fala-sr" aria-live="polite"></p>
+      <button class="trocar" type="button" id="trocar">Ver todos os cursos de novo</button>
+    </div>
+  </section>
+
+  <div id="ofertas" style="display:contents">
+  <section class="entra" style="--n:2" aria-labelledby="g-cursos">
+    <h2 class="label selo" id="g-cursos"><span>Cursos</span><span class="count">06</span></h2>
+    <div class="lista" id="lista">
+      <a class="tile row" data-curso="conteudo" href="https://reels.amandamoita.com.br/bio">
+        <span class="ico"><svg class="i"><use href="#i-clap"/></svg></span>
+        <span class="body"><span class="badge selo">Feito pra você</span><h3>Fábrica de Reels com IA</h3><p>Edite seus vídeos com IA em até 5 minutos. 14 skills de edição prontas para instalar e usar hoje mesmo.</p></span>
+        <svg class="i go"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="tile row" data-curso="arquitetura" href="https://lt.arquiteto10x.com.br/bio">
+        <span class="ico"><svg class="i"><use href="#i-ruler"/></svg></span>
+        <span class="body"><span class="badge selo">Feito pra você</span><h3>Arquiteto 10X</h3><p>Mais de 37 skills para escritórios de arquitetura: memorial, orçamento, contrato, 3D e muito mais.</p></span>
+        <svg class="i go"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="tile row" data-curso="corretor" href="https://imobiliaria10x.amandamoita.com.br">
+        <span class="ico"><svg class="i"><use href="#i-house"/></svg></span>
+        <span class="body"><span class="badge selo">Feito pra você</span><h3>Imobiliária 10X</h3><p>IA para corretores e imobiliárias: anúncio do imóvel, decoração virtual, resposta para objeções e roteiro de vídeo.</p></span>
+        <svg class="i go"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="tile row" data-curso="obra" href="https://construcao10x.amandamoita.com.br/bio">
+        <span class="ico"><svg class="i"><use href="#i-helmet"/></svg></span>
+        <span class="body"><span class="badge selo">Feito pra você</span><h3>Construção 10X</h3><p>IA para quem toca obra: da gestão ao dia a dia no canteiro.</p></span>
+        <svg class="i go"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="tile row" data-curso="interiores" href="https://interiores10x.amandamoita.com.br/bio">
+        <span class="ico"><svg class="i"><use href="#i-sofa"/></svg></span>
+        <span class="body"><span class="badge selo">Feito pra você</span><h3>Interiores 10X</h3><p>IA para designers de interiores, do briefing à apresentação.</p></span>
+        <svg class="i go"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="tile row" data-curso="empresa" href="https://ia.amandamoita.com.br">
+        <span class="ico"><svg class="i"><use href="#i-code"/></svg></span>
+        <span class="body"><span class="badge selo">Feito pra você</span><h3>IA Sob Medida</h3><p>Transforme tarefas e processos repetitivos em agentes e sistemas de IA feitos para você.</p></span>
+        <svg class="i go"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="entra" style="--n:3" aria-labelledby="g-free">
+    <div class="grid">
+      <a class="tile wide free" href="https://iasobmedida.amandamoita.com.br/">
+        <span class="tile-top"><span class="pill selo" id="g-free">Aula gratuita</span><span class="ico"><svg class="i"><use href="#i-play"/></svg></span></span>
+        <h3>Crie seu primeiro <i>agente de IA</i></h3>
+        <p>Os primeiros passos para entender exatamente o que você precisa fazer para construir o seu agente de IA.</p>
+        <span class="cta">Assistir à aula grátis <svg class="i"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="tile wide row" href="https://bio.amandamoita.com.br/recursos">
+        <span class="ico"><svg class="i"><use href="#i-gift"/></svg></span>
+        <span class="body"><h3>Recursos gratuitos</h3><p>Guias e PDFs com o passo a passo dos tutoriais dos meus vídeos.</p></span>
+        <svg class="i go"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <a class="tile hero entra" style="--n:4" id="hero" href="/automacoes">
+    <svg class="arcos" viewBox="0 0 150 150" aria-hidden="true"><path d="M150 30a120 120 0 0 0-120 120"/><path d="M150 60a90 90 0 0 0-90 90"/><path d="M150 90a60 60 0 0 0-60 60"/></svg>
+    <span class="selo">Trabalhe comigo</span>
+    <h2>Implemente IA <i>no seu negócio.</i></h2>
+    <p>Sistemas feitos para a sua necessidade, pra você gastar menos e faturar mais com IA no dia a dia.</p>
+    <span class="cta">Quero trabalhar com você <svg class="i"><use href="#i-arrow"/></svg></span>
+  </a>
+
+  <section class="entra" style="--n:5" aria-labelledby="g-mais">
+    <h2 class="label selo" id="g-mais"><span>Empresas e conteúdo</span><span class="count">02</span></h2>
+    <div class="grid">
+      <a class="tile" href="https://wa.me/5586995213069?text=Oi%2C%20Amanda%21%20Quero%20saber%20sobre%20treinamentos%20de%20IA%20para%20minha%20empresa.">
+        <span class="tile-top"><span class="ico"><svg class="i"><use href="#i-team"/></svg></span><svg class="i go"><use href="#i-arrow"/></svg></span>
+        <h3>Treinamento de IA pro seu time</h3>
+      </a>
+      <a class="tile" href="https://www.youtube.com/channel/UC2n0USRgEORXLqyUY9KZptA">
+        <span class="tile-top"><span class="ico"><svg class="i"><use href="#i-yt"/></svg></span><svg class="i go"><use href="#i-arrow"/></svg></span>
+        <h3>Meu canal no YouTube</h3>
+      </a>
+    </div>
+  </section>
+  </div>
+
+  <nav class="social entra" style="--n:6" aria-label="Redes e contato">
+    <a href="https://www.instagram.com/amandamoita.ia/"><svg class="i"><use href="#i-ig"/></svg>Instagram</a>
+    <a href="https://wa.me/5586995213069?text=Oi%2C%20Amanda%21%20Vim%20pelo%20link%20da%20bio."><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+  </nav>
+  <footer><span>Amanda Moita</span><i>IA que cabe na sua rotina</i></footer>
+</main>
+<script>
+(() => {
+  // Sem JavaScript a página mostra todos os links normalmente; o quiz só aparece quando dá pra rodar.
+  const area = document.getElementById('quiz-area');
+  area.hidden = false;
+  const quiz = document.getElementById('quiz'), lista = document.getElementById('lista'), hero = document.getElementById('hero');
+  const resposta = document.getElementById('resposta'), fala = document.getElementById('fala'), falaSr = document.getElementById('fala-sr');
+  const nota = document.getElementById('nota'), notaTexto = document.getElementById('nota-texto');
+  const chips = [...document.querySelectorAll('.chip')];
+  const ordemOriginal = [...lista.children];
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const PERFIS = {
+    arquitetura: ['Pra quem projeta: ', 'memorial, orçamento, contrato e 3D', ' saindo com IA, no seu padrão. Comece pelo Arquiteto 10X.'],
+    corretor:    ['Pra quem vende imóvel: ', 'anúncio, decoração virtual e resposta pra objeção', ' prontos com IA. Comece pelo Imobiliária 10X.'],
+    obra:        ['Pra quem toca obra: ', 'IA na gestão e no dia a dia do canteiro', '. Comece pelo Construção 10X.'],
+    interiores:  ['Pra quem cria ambientes: ', 'do briefing à apresentação', ', com IA. Comece pelo Interiores 10X.'],
+    conteudo:    ['Pra quem grava: ', 'seu vídeo editado com IA em até 5 minutos', '. Comece pela Fábrica de Reels.'],
+    empresa:     ['Pra quem tem empresa: ', 'agentes e sistemas de IA feitos pro seu processo', '. Comece pelo IA Sob Medida ou fale comigo logo abaixo.']
+  };
+
+  let digitando = 0;
+  function escreve(partes) {
+    const id = ++digitando;
+    const texto = partes.join('');
+    falaSr.textContent = texto;
+    if (calmo) { fala.innerHTML = ''; partes.forEach((p, i) => fala.append(i === 1 ? Object.assign(document.createElement('b'), { textContent: p }) : p)); return; }
+    fala.textContent = '';
+    const b = document.createElement('b');
+    let i = 0;
+    const passo = () => {
+      if (id !== digitando) return;
+      i++;
+      const a = partes[0].length, m = a + partes[1].length;
+      fala.textContent = '';
+      fala.append(texto.slice(0, Math.min(i, a)));
+      if (i > a) { b.textContent = texto.slice(a, Math.min(i, m)); fala.append(b); }
+      if (i > m) fala.append(texto.slice(m, i));
+      if (i < texto.length) setTimeout(passo, texto[i - 1] === ',' || texto[i - 1] === ':' ? 140 : 18);
+    };
+    setTimeout(passo, 380); // um respiro de "pensando" antes de responder
+  }
+
+  function redesenhaNota(texto, antesDe) {
+    notaTexto.textContent = texto;
+    antesDe.parentNode.insertBefore(nota, antesDe);
+    nota.classList.remove('desenha'); void nota.offsetWidth; nota.classList.add('desenha');
+  }
+
+  function reordena(novaOrdem) {
+    const antes = new Map(ordemOriginal.map(el => [el, el.getBoundingClientRect()]));
+    novaOrdem.forEach(el => lista.appendChild(el));
+    if (calmo) return;
+    novaOrdem.forEach(el => {
+      const a = antes.get(el), d = el.getBoundingClientRect();
+      const dx = a.left - d.left, dy = a.top - d.top;
+      if (dx || dy) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+  }
+
+  function escolhe(p, rolar) {
+    const curso = lista.querySelector(`[data-curso="${p}"]`);
+    if (!curso || !PERFIS[p]) return;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.p === p)));
+    ordemOriginal.forEach(el => el.classList.toggle('match', el === curso));
+    hero.classList.toggle('match', p === 'empresa');
+    lista.classList.add('filtrada');
+    quiz.classList.add('escolheu');
+    resposta.classList.add('on');
+    reordena([curso, ...ordemOriginal.filter(el => el !== curso)]);
+    escreve(PERFIS[p]);
+    redesenhaNota('comece por esse', lista);
+    try { localStorage.setItem('bio-perfil', p); } catch {}
+    if (rolar) setTimeout(() => curso.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'center' }), calmo ? 0 : 900);
+  }
+
+  function limpa() {
+    chips.forEach(c => c.setAttribute('aria-pressed', 'false'));
+    ordemOriginal.forEach(el => el.classList.remove('match'));
+    hero.classList.remove('match');
+    lista.classList.remove('filtrada');
+    quiz.classList.remove('escolheu');
+    resposta.classList.remove('on');
+    digitando++; fala.textContent = ''; falaSr.textContent = '';
+    reordena(ordemOriginal);
+    redesenhaNota('toca no que você faz', quiz);
+    try { localStorage.removeItem('bio-perfil'); } catch {}
+  }
+
+  chips.forEach(c => c.addEventListener('click', () => escolhe(c.dataset.p, true)));
+  document.getElementById('trocar').addEventListener('click', limpa);
+
+  // Link direto por público (ex.: ig.amandamoita.com.br/?p=corretor) ou quem já escolheu antes.
+  const apelidos = { arquiteta: 'arquitetura', arquiteto: 'arquitetura', imobiliaria: 'corretor', corretora: 'corretor', imoveis: 'corretor', construcao: 'obra', construtora: 'obra', engenharia: 'obra', reels: 'conteudo', criador: 'conteudo', negocio: 'empresa' };
+  let inicial = (new URLSearchParams(location.search).get('p') || '').toLowerCase();
+  inicial = apelidos[inicial] || inicial;
+  if (!PERFIS[inicial]) { try { inicial = localStorage.getItem('bio-perfil') || ''; } catch { inicial = ''; } }
+  if (PERFIS[inicial]) setTimeout(() => escolhe(inicial, false), calmo ? 0 : 700);
+})();
+</script>
+</body>
+</html>

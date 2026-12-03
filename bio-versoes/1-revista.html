@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amanda Moita · Edição de hoje</title>
+<meta name="description" content="Cursos, aula gratuita e implementação de IA para o seu negócio, com Amanda Moita.">
+<meta name="theme-color" content="#FCF8F5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* VERSÃO 1 · A REVISTA
+   A bio abre como capa de revista com a Amanda. Um toque (ou arrastar pro lado) vira a capa como página de verdade,
+   e por dentro está o índice: cada curso é uma matéria com número de página. "Trabalhe comigo" vira o anúncio da revista.
+   Design system Amanda Moita, paleta Pink e vinho. */
+:root{
+  --papel:#fcf8f5; --superficie:#ffffff; --linho:#f5ece7; --linha:#e7d8d0; --grade:rgba(231,216,208,.55);
+  --tinta:#2a1a1f; --tinta-suave:#6b5459; --vinho:#7a1f3d; --rosa:#d6246e; --rosa-forte:#b81c5c; --rosa-suave:#fce3ee; --on-rosa:#fff;
+  --escuro:#2a1a1f; --linha-escura:#4a333a; --tinta-suave-escura:#c4b0b5; --rotulo-escuro:#f2a3bd;
+  --display:"Instrument Serif","Times New Roman",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mao:"Architects Daughter","Comic Sans MS",cursive;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.travada{overflow:hidden}
+body{margin:0;background:var(--linho);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--vinho);outline-offset:3px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.selo{font-weight:700;font-size:.7rem;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--vinho)}
+
+/* ---------- CAPA ---------- */
+.capa{position:fixed;inset:0;z-index:10;display:grid;place-items:center;perspective:1800px;background:var(--linho);transition:background .9s var(--ease)}
+.capa[hidden]{display:none}
+.folha{position:relative;width:min(100vw,540px);height:min(100svh,900px);container-type:size;
+  background:var(--papel);overflow:hidden;transform-origin:0 50%;transition:transform 1.1s var(--ease),box-shadow 1.1s var(--ease);
+  box-shadow:0 30px 60px -20px rgba(42,26,31,.45);cursor:pointer;touch-action:pan-y}
+.folha::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,26,31,.18),transparent 6%);pointer-events:none}
+.capa.aberta .folha{transform:rotateY(-118deg);box-shadow:-40px 0 60px -20px rgba(42,26,31,.35)}
+.capa.aberta{background:transparent}
+.topo-capa{position:absolute;top:3.4cqh;left:6cqw;right:6cqw;display:flex;justify-content:space-between;font-weight:700;font-size:2.6cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta)}
+.mast{position:absolute;top:5.4cqh;left:4.5cqw;right:4.5cqw;margin:0;font-family:var(--display);font-weight:400;font-size:31cqw;line-height:.86;letter-spacing:-.035em;color:var(--tinta);z-index:1}
+.mast i{color:var(--rosa)}
+.sub-mast{position:absolute;top:calc(6.5cqh + 27cqw);left:6cqw;right:6cqw;display:flex;justify-content:space-between;border-top:.5cqw solid var(--tinta);border-bottom:.25cqw solid var(--tinta);padding:1cqh 0;font-weight:700;font-size:2.5cqw;letter-spacing:.12em;text-transform:uppercase}
+.arco-sol{position:absolute;right:0;bottom:0;width:52cqw;height:60cqh;background:var(--rosa);border-radius:26cqw 26cqw 0 0}
+.arco-foto{position:absolute;right:-4cqw;bottom:0;width:52cqw;height:57.5cqh;border-radius:26cqw 26cqw 0 0;overflow:hidden;background:var(--linho)}
+.arco-foto img{width:100%;height:100%;object-fit:cover;object-position:46% 30%;display:block}
+.chamadas{position:absolute;left:6cqw;top:calc(13cqh + 27cqw);width:39cqw;display:grid;gap:2.2cqh;z-index:2}
+.chamada{display:grid;gap:.8cqh}
+.chamada .selo{font-size:2.5cqw;color:var(--rosa)}
+.chamada b{font-family:var(--display);font-weight:400;font-size:7cqw;line-height:.98;letter-spacing:-.01em}
+.chamada b i{color:var(--vinho)}
+.chamada small{font-size:2.6cqw;font-weight:600;color:var(--tinta-suave)}
+.chamada.menor b{font-size:5.2cqw}
+.linha-capa{height:.3cqw;background:var(--tinta);width:30%}
+.selo-redondo{position:absolute;left:38cqw;bottom:calc(57.5cqh - 13cqw);width:22cqw;height:22cqw;border-radius:50%;background:var(--tinta);color:var(--papel);display:grid;place-content:center;text-align:center;rotate:-12deg;z-index:3;box-shadow:0 1.4cqw 3cqw rgba(42,26,31,.3)}
+.selo-redondo b{font-family:var(--display);font-weight:400;font-style:italic;font-size:6.2cqw;line-height:.9;color:var(--rotulo-escuro)}
+.selo-redondo span{font-size:2.1cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.codigo{position:absolute;left:6cqw;bottom:3.4cqh;display:grid;gap:.6cqh;z-index:2;background:var(--papel);padding:1.6cqw 2cqw;border-radius:1cqw}
+.barras{width:24cqw;height:6cqh;background:repeating-linear-gradient(90deg,var(--tinta) 0 .5cqw,transparent .5cqw 1.1cqw,var(--tinta) 1.1cqw 2.2cqw,transparent 2.2cqw 2.6cqw,var(--tinta) 2.6cqw 2.9cqw,transparent 2.9cqw 3.8cqw)}
+.codigo span{font-size:2.3cqw;font-weight:700;letter-spacing:.06em}
+.abrir{position:absolute;right:5cqw;bottom:4cqh;z-index:4;display:inline-flex;align-items:center;gap:2cqw;font:700 3.8cqw var(--sans);background:var(--papel);color:var(--tinta);border:0;border-radius:99px;padding:2.6cqw 4.2cqw;box-shadow:0 1.6cqw 4cqw rgba(42,26,31,.3);cursor:pointer}
+.abrir svg{width:4.4cqw;height:4.4cqw;color:var(--rosa)}
+.mao-capa{position:absolute;right:7cqw;bottom:12.5cqh;z-index:4;font-family:var(--mao);font-size:4cqw;color:var(--papel);text-shadow:0 .3cqw 1.4cqw rgba(42,26,31,.6);rotate:-6deg}
+/* orelha da página: dobra que se levanta de tempos em tempos, chamando o toque */
+.orelha{position:absolute;right:0;top:0;width:0;height:0;z-index:5;background:linear-gradient(225deg,var(--linho) 45%,#d8c6bc 50%,rgba(0,0,0,.08) 56%,transparent 60%);box-shadow:-.6cqw .6cqw 1.6cqw rgba(42,26,31,.2)}
+@media(prefers-reduced-motion:no-preference){
+  .orelha{animation:orelha 3.6s 1.4s var(--ease) infinite}
+  @keyframes orelha{0%,60%,100%{width:0;height:0}75%{width:15cqw;height:15cqw}}
+  .folha:not(.virando) .mast{animation:imprime 1s var(--ease) both}
+  @keyframes imprime{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .chamada,.selo-redondo,.arco-foto,.arco-sol{animation:entra .8s var(--ease) both}
+  .arco-sol{animation-delay:.15s}.arco-foto{animation-delay:.3s}.chamada:nth-child(1){animation-delay:.5s}.chamada:nth-child(3){animation-delay:.62s}.chamada:nth-child(4){animation-delay:.74s}.chamada:nth-child(6){animation-delay:.86s}.selo-redondo{animation:carimba .5s 1s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes entra{from{opacity:0;transform:translateY(3cqh)}}
+  @keyframes carimba{from{opacity:0;scale:1.8}}
+}
+
+/* ---------- MIOLO (índice) ---------- */
+.miolo{max-width:540px;margin:0 auto;background:var(--papel);min-height:100svh;padding:22px max(18px,env(safe-area-inset-left,0px)) 34px;box-shadow:0 0 60px -30px rgba(42,26,31,.4);
+  background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);background-size:24px 24px}
+.cab{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--tinta);padding-bottom:10px}
+.cab .mini{font-family:var(--display);font-size:1.7rem;line-height:1;letter-spacing:-.02em}
+.cab .mini i{color:var(--rosa)}
+.fechar{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--vinho);background:none;border:1px solid var(--linha);border-radius:99px;padding:8px 12px;cursor:pointer}
+.ed{display:flex;justify-content:space-between;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-suave);padding:8px 0 0}
+h1.indice{font-family:var(--display);font-weight:400;font-size:4.6rem;line-height:.9;letter-spacing:-.03em;margin:26px 0 4px}
+h1.indice i{color:var(--rosa)}
+.editorial{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin:14px 0 26px}
+.editorial img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:46% 25%}
+.editorial p{margin:0;font-size:.92rem;line-height:1.45;color:var(--tinta-suave)}
+.editorial p b{color:var(--tinta)}
+.secao{font-weight:800;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta);display:flex;align-items:center;gap:10px;margin:22px 0 4px}
+.secao::after{content:"";flex:1;height:1px;background:var(--tinta)}
+.entrada{display:grid;grid-template-columns:3.2rem 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--linha)}
+.entrada .pg{font-family:var(--display);font-style:italic;font-size:2.5rem;line-height:.9;color:var(--rosa);font-variant-numeric:tabular-nums}
+.entrada .txt{display:grid;gap:4px;min-width:0}
+.entrada .txt .selo{font-size:.64rem}
+.entrada h2{margin:0;font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1.02;letter-spacing:-.01em}
+.entrada h2 i{color:var(--vinho)}
+.entrada p{margin:0;font-size:.86rem;line-height:1.45;color:var(--tinta-suave)}
+.entrada .go{width:20px;height:20px;color:var(--tinta-suave);margin-top:6px;transition:color .15s,transform .15s}
+.entrada:hover .go{color:var(--rosa);transform:translate(2px,-2px)}
+.entrada.gratis .pg{color:var(--vinho)}
+.anuncio{display:grid;gap:12px;position:relative;overflow:hidden;margin:28px -4px 0;background:var(--escuro);color:var(--papel);border-radius:6px;padding:16px 20px 22px}
+.anuncio .tarja{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta-suave-escura);text-align:center;border-bottom:1px solid var(--linha-escura);padding-bottom:10px}
+.anuncio > *{position:relative}
+.anuncio .selo{color:var(--rotulo-escuro)}
+.anuncio h2{font-family:var(--display);font-weight:400;font-size:2.6rem;line-height:.98;margin:0;letter-spacing:-.01em;max-width:12ch}
+.anuncio h2 i{color:var(--rotulo-escuro)}
+.anuncio p{margin:0;color:var(--tinta-suave-escura);font-size:.92rem;max-width:38ch}
+.anuncio .arcos{position:absolute;right:0;bottom:0;width:150px;height:150px}
+.anuncio .arcos path{fill:none;stroke:var(--linha-escura);stroke-width:3}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--rosa);color:var(--on-rosa);border-radius:12px;min-height:52px;padding:0 18px;font-weight:700;font-size:.98rem}
+.anuncio:hover .cta{background:var(--rosa-forte)}
+.cartas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cartas a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1px solid var(--linha);background:var(--superficie);border-radius:12px;font-size:.88rem;font-weight:600}
+.cartas a svg{color:var(--vinho)}
+.cartas a:hover{border-color:var(--vinho)}
+.expediente{margin-top:26px;border-top:2px solid var(--tinta);padding-top:10px;display:flex;justify-content:space-between;gap:10px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}
+@media(prefers-reduced-motion:no-preference){
+  .lendo .entrada,.lendo .anuncio{animation:linha .6s var(--ease) both;animation-delay:calc(var(--n,0) * 60ms + .35s)}
+  @keyframes linha{from{opacity:0;transform:translateY(12px)}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.capa.aberta .folha{opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 5.5c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5v13c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5zM12 6v13"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.7A8.2 8.2 0 1 1 8 19z"/><path d="M9 9.2c.2 2.4 2.6 5 5.4 5.5l1.2-1.3-1.9-1-.9.8c-1-.5-2-1.5-2.4-2.5l.8-.9-1-1.9z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.6-5.4 6-5.4s6 2 6 5.4M16 5a3 3 0 0 1 0 6M18 15c2 .6 3 2.2 3 5"/></symbol>
+</svg>
+
+<!-- Capa: só aparece com JavaScript; sem ele, a pessoa cai direto no índice -->
+<div class="capa" id="capa" hidden>
+  <div class="folha" id="folha" role="button" tabindex="0" aria-label="Capa da revista Amanda. Toque para abrir.">
+    <div class="topo-capa"><span id="mes">Edição de hoje</span><span>Grátis</span></div>
+    <p class="mast" aria-hidden="true">Amanda<i>.</i></p>
+    <div class="sub-mast"><span>IA aplicada</span><span>@amandamoita.ia</span></div>
+    <div class="arco-sol" aria-hidden="true"></div>
+    <div class="arco-foto"><img src="amanda.jpeg" alt="Amanda Moita de blazer rosa, na capa"></div>
+    <div class="chamadas" aria-hidden="true">
+      <div class="chamada"><span class="selo">Exclusivo</span><b>Corretor: o anúncio que <i>se escreve sozinho</i></b><small>Imobiliária 10X · p. 03</small></div>
+      <div class="linha-capa"></div>
+      <div class="chamada menor"><b>Reel editado em <i>5 minutos</i></b><small>Fábrica de Reels · p. 02</small></div>
+      <div class="chamada menor"><b>37 skills pra quem <i>projeta</i></b><small>Arquiteto 10X · p. 04</small></div>
+      <div class="linha-capa"></div>
+      <div class="chamada menor"><span class="selo">E mais</span><b>IA na <i>obra</i>, no <i>living</i> e no seu processo</b><small>Construção, Interiores e IA Sob Medida · p. 05 a 07</small></div>
+    </div>
+    <div class="selo-redondo" aria-hidden="true"><span>Aula</span><b>grátis</b><span>p. 08</span></div>
+    <div class="codigo" aria-hidden="true"><div class="barras"></div><span>IA · Nº 12</span></div>
+    <span class="mao-capa" aria-hidden="true">vira a página →</span>
+    <button class="abrir" type="button" id="abrir"><svg class="i"><use href="#i-open"/></svg>Abrir a revista</button>
+    <div class="orelha" aria-hidden="true"></div>
+  </div>
+</div>
+
+<main class="miolo" id="miolo">
+  <div class="cab"><span class="mini">Amanda<i>.</i></span><button class="fechar" type="button" id="fechar" hidden>Ver a capa</button></div>
+  <div class="ed"><span>Nesta edição</span><span>IA que cabe na sua rotina</span></div>
+  <h1 class="indice">Índi<i>ce</i></h1>
+  <div class="editorial"><img src="amanda.jpeg" alt="" width="54" height="54"><p><b>Carta da editora:</b> cada página aqui é um jeito de colocar IA pra trabalhar no seu negócio. Começa pela sua profissão.</p></div>
+
+  <div class="secao">Cursos</div>
+  <a class="entrada" style="--n:0" href="https://reels.amandamoita.com.br/bio"><span class="pg">02</span><span class="txt"><span class="selo">Pra quem grava</span><h2>Fábrica de Reels <i>com IA</i></h2><p>Edite seus vídeos com IA em até 5 minutos. 14 skills de edição prontas para usar hoje.</p></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+  <a class="entrada" style="--n:1" href="https://imobiliaria10x.amandamoita.com.br"><span class="pg">03</span><span class="txt"><span class="selo">Pra quem vende imóvel</span><h2>Imobiliária <i>10X</i></h2><p>Anúncio do imóvel, decoração virtual, resposta para objeções e roteiro de vídeo com IA.</p></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+  <a class="entrada" style="--n:2" href="https://lt.arquiteto10x.com.br/bio"><span class="pg">04</span><span class="txt"><span class="selo">Pra quem projeta</span><h2>Arquiteto <i>10X</i></h2><p>Mais de 37 skills para escritórios: memorial, orçamento, contrato, 3D e muito mais.</p></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+  <a class="entrada" style="--n:3" href="https://construcao10x.amandamoita.com.br/bio"><span class="pg">05</span><span class="txt"><span class="selo">Pra quem toca obra</span><h2>Construção <i>10X</i></h2><p>IA na gestão e no dia a dia do canteiro.</p></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+  <a class="entrada" style="--n:4" href="https://interiores10x.amandamoita.com.br/bio"><span class="pg">06</span><span class="txt"><span class="selo">Pra quem cria ambientes</span><h2>Interiores <i>10X</i></h2><p>IA para designers de interiores, do briefing à apresentação.</p></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+  <a class="entrada" style="--n:5" href="https://ia.amandamoita.com.br"><span class="pg">07</span><span class="txt"><span class="selo">Pra quem tem processo repetitivo</span><h2>IA Sob <i>Medida</i></h2><p>Transforme tarefas repetitivas em agentes e sistemas de IA feitos para você.</p></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+
+  <div class="secao">Grátis</div>
+  <a class="entrada gratis" style="--n:6" href="https://iasobmedida.amandamoita.com.br/"><span class="pg">08</span><span class="txt"><span class="selo">Aula gratuita</span><h2>Crie seu primeiro <i>agente de IA</i></h2><p>Os primeiros passos para construir o seu agente de IA.</p></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+  <a class="entrada gratis" style="--n:7" href="https://bio.amandamoita.com.br/recursos"><span class="pg">09</span><span class="txt"><span class="selo">Material</span><h2>Recursos <i>gratuitos</i></h2><p>Guias e PDFs com o passo a passo dos tutoriais dos meus vídeos.</p></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+
+  <a class="anuncio" style="--n:8" href="/automacoes">
+    <svg class="arcos" viewBox="0 0 150 150" aria-hidden="true"><path d="M150 30a120 120 0 0 0-120 120"/><path d="M150 60a90 90 0 0 0-90 90"/><path d="M150 90a60 60 0 0 0-60 60"/></svg>
+    <span class="tarja">Publicidade · p. 10</span>
+    <span class="selo">Trabalhe comigo</span>
+    <h2>Implemente IA <i>no seu negócio.</i></h2>
+    <p>Sistemas feitos para a sua necessidade, pra você gastar menos e faturar mais com IA no dia a dia.</p>
+    <span class="cta">Quero trabalhar com você <svg class="i"><use href="#i-arrow"/></svg></span>
+  </a>
+
+  <div class="secao">Cartas à redação</div>
+  <nav class="cartas" aria-label="Redes e contato">
+    <a href="https://www.instagram.com/amandamoita.ia/"><svg class="i"><use href="#i-ig"/></svg>Instagram</a>
+    <a href="https://wa.me/5586995213069?text=Oi%2C%20Amanda%21%20Vim%20pelo%20link%20da%20bio."><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+    <a href="https://www.youtube.com/channel/UC2n0USRgEORXLqyUY9KZptA"><svg class="i"><use href="#i-yt"/></svg>YouTube</a>
+    <a href="https://wa.me/5586995213069?text=Oi%2C%20Amanda%21%20Quero%20saber%20sobre%20treinamentos%20de%20IA%20para%20minha%20empresa."><svg class="i"><use href="#i-team"/></svg>Treinar meu time</a>
+  </nav>
+  <div class="expediente"><span>Amanda Moita</span><span id="mes2">Edição de hoje</span></div>
+</main>
+
+<script>
+(() => {
+  const capa = document.getElementById('capa'), folha = document.getElementById('folha'), miolo = document.getElementById('miolo');
+  const fechar = document.getElementById('fechar'), root = document.documentElement;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const ed = 'Edição de ' + meses[new Date().getMonth()];
+  document.getElementById('mes').textContent = ed; document.getElementById('mes2').textContent = ed;
+
+  // Quem chega com ?direto=1 (ou volta na mesma sessão) pula a capa.
+  const pular = new URLSearchParams(location.search).has('direto') || sessionStorage.getItem('capa-vista') === '1';
+  function mostraCapa() {
+    capa.hidden = false; capa.classList.remove('aberta'); root.classList.add('travada'); fechar.hidden = true;
+    scrollTo(0, 0); folha.focus({ preventScroll: true });
+  }
+  function abre() {
+    if (capa.classList.contains('aberta')) return;
+    capa.classList.add('aberta'); folha.classList.add('virando');
+    miolo.classList.remove('lendo'); void miolo.offsetWidth; miolo.classList.add('lendo');
+    sessionStorage.setItem('capa-vista', '1');
+    setTimeout(() => { capa.hidden = true; root.classList.remove('travada'); fechar.hidden = false; folha.classList.remove('virando'); }, calmo ? 0 : 1000);
+  }
+  if (!pular) mostraCapa(); else fechar.hidden = false;
+  folha.addEventListener('click', abre);
+  folha.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); } });
+  let x0 = null;
+  folha.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  folha.addEventListener('pointermove', e => { if (x0 !== null && x0 - e.clientX > 40) { x0 = null; abre(); } });
+  folha.addEventListener('pointerup', () => { x0 = null; });
+  fechar.addEventListener('click', mostraCapa);
+})();
+</script>
+</body>
+</html>

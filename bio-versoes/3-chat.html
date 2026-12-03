@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Amanda Moita · Fala com a minha IA</title>
+<meta name="description" content="Cursos, aula gratuita e implementação de IA para o seu negócio, com Amanda Moita.">
+<meta name="theme-color" content="#FCF8F5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* VERSÃO 3 · O CHAT COM A IA DA AMANDA
+   A bio é uma conversa. A "IA da Amanda" pergunta o que a pessoa faz, entende o que ela digita
+   e responde com o curso certo em forma de cartão. O link mostra o produto: IA atendendo de verdade.
+   (Sem chamar nenhuma API: as respostas são roteirizadas e o "entendimento" é por palavras-chave.)
+   Abre direto num público com ?p=corretor, ?p=arquitetura etc. Design system Amanda Moita, Pink e vinho. */
+:root{
+  --papel:#fcf8f5; --superficie:#ffffff; --linho:#f5ece7; --linha:#e7d8d0; --grade:rgba(231,216,208,.55);
+  --tinta:#2a1a1f; --tinta-suave:#6b5459; --vinho:#7a1f3d; --rosa:#d6246e; --rosa-forte:#b81c5c; --rosa-suave:#fce3ee; --on-rosa:#fff;
+  --escuro:#2a1a1f; --linha-escura:#4a333a; --tinta-suave-escura:#c4b0b5; --rotulo-escuro:#f2a3bd;
+  --display:"Instrument Serif","Times New Roman",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mao:"Architects Daughter","Comic Sans MS",cursive;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--linho);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--vinho);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.selo{font-weight:700;font-size:.66rem;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--vinho)}
+.app{max-width:540px;height:100svh;margin:0 auto;display:grid;grid-template-rows:auto 1fr auto;background:var(--papel);box-shadow:0 0 60px -30px rgba(42,26,31,.4)}
+
+/* Cabeçalho */
+.cab{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;border-bottom:1px solid var(--linha);background:var(--papel);position:relative;z-index:2}
+.av{position:relative;width:42px;height:48px;flex-shrink:0}
+.av::before{content:"";position:absolute;left:5px;right:-5px;top:0;bottom:0;background:var(--rosa);border-radius:21px 21px 0 0}
+.av img{position:absolute;left:0;top:4px;width:42px;height:44px;border-radius:21px 21px 0 0;object-fit:cover;object-position:46% 25%}
+.quem{flex:1;min-width:0}
+.quem b{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.05}
+.quem b i{color:var(--rosa)}
+.status{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--tinta-suave)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rosa);box-shadow:0 0 0 3px var(--rosa-suave)}
+.todos{font:700 .72rem var(--sans);letter-spacing:.06em;color:var(--vinho);background:var(--superficie);border:1px solid var(--linha);border-radius:99px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+
+/* Conversa */
+.conversa{overflow-y:auto;padding:18px 14px 10px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain;
+  background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.conversa > *{flex-shrink:0}
+.dia{align-self:center;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-suave);background:var(--papel);padding:4px 10px;border-radius:99px;margin-bottom:4px}
+.msg{max-width:84%;padding:10px 14px;border-radius:18px;font-size:.97rem;animation:chega .35s var(--ease) both}
+.msg.bot{align-self:flex-start;background:var(--superficie);border:1px solid var(--linha);border-bottom-left-radius:5px}
+.msg.eu{align-self:flex-end;background:var(--rosa);color:var(--on-rosa);border-bottom-right-radius:5px;font-weight:600}
+.msg b{color:var(--vinho)}
+.digitando{align-self:flex-start;background:var(--superficie);border:1px solid var(--linha);border-radius:18px;border-bottom-left-radius:5px;padding:13px 16px;display:flex;gap:5px}
+.digitando i{width:7px;height:7px;border-radius:50%;background:var(--tinta-suave);animation:pula 1s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes pula{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+@keyframes chega{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;margin:4px 0 6px;animation:chega .35s var(--ease) both}
+.chip{font:600 .88rem var(--sans);color:var(--vinho);background:var(--superficie);border:1.5px solid var(--rosa);border-radius:99px;padding:9px 13px;cursor:pointer;transition:background .15s,color .15s}
+.chip:hover{background:var(--rosa);color:var(--on-rosa)}
+.chips.usado{display:none}
+
+/* Cartões dentro da conversa */
+.card{align-self:flex-start;width:min(92%,380px);background:var(--superficie);border:1px solid var(--linha);border-radius:18px;overflow:hidden;animation:chega .4s var(--ease) both;box-shadow:0 12px 26px -18px rgba(42,26,31,.45)}
+.card .faixa{height:74px;background:var(--rosa-suave);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 16px 10px;justify-content:space-between}
+.card .faixa .grande{font-family:var(--display);font-style:italic;font-size:4.4rem;line-height:.8;color:var(--rosa);opacity:.9}
+.card .faixa svg{width:34px;height:34px;color:var(--vinho);margin-bottom:6px}
+.card .corpo{padding:14px 16px 16px;display:grid;gap:8px}
+.card h3{font-family:var(--display);font-weight:400;font-size:1.75rem;line-height:1;margin:0}
+.card h3 i{color:var(--rosa)}
+.card p{margin:0;font-size:.88rem;color:var(--tinta-suave)}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--rosa);color:var(--on-rosa);border-radius:12px;min-height:48px;padding:0 16px;font-weight:700;font-size:.95rem;margin-top:2px}
+.cta:hover{background:var(--rosa-forte)}
+.card.escuro{background:var(--escuro);color:var(--papel);border-color:var(--escuro);position:relative}
+.card.escuro .corpo{padding:18px 18px 18px}
+.card.escuro .selo{color:var(--rotulo-escuro)}
+.card.escuro h3 i{color:var(--rotulo-escuro)}
+.card.escuro p{color:var(--tinta-suave-escura)}
+.card.escuro .arcos{position:absolute;right:0;top:0;width:110px;height:110px;rotate:-90deg}
+.card.escuro .arcos path{fill:none;stroke:var(--linha-escura);stroke-width:3}
+.card.escuro .corpo > *{position:relative}
+.trilho{align-self:stretch;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -14px;padding-inline:14px;animation:chega .4s var(--ease) both}
+.mini{flex:none;width:210px;scroll-snap-align:start;background:var(--superficie);border:1px solid var(--linha);border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start}
+.mini:hover{border-color:var(--rosa)}
+.mini h4{margin:0;font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1}
+.mini p{margin:0;font-size:.8rem;color:var(--tinta-suave)}
+.mini span.vai{font-size:.82rem;font-weight:700;color:var(--rosa)}
+.links{align-self:flex-start;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(92%,380px);animation:chega .4s var(--ease) both}
+.links a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;background:var(--superficie);border:1px solid var(--linha);border-radius:12px;font-size:.86rem;font-weight:600}
+.links a svg{color:var(--vinho)}
+
+/* Caixa de texto */
+.compor{display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linha);background:var(--papel)}
+.compor input{flex:1;min-width:0;font:500 1rem var(--sans);color:var(--tinta);background:var(--superficie);border:1px solid var(--linha);border-radius:99px;padding:12px 16px}
+.compor input::placeholder{color:var(--tinta-suave)}
+.enviar{width:46px;height:46px;border-radius:50%;border:0;background:var(--rosa);color:var(--on-rosa);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.enviar:hover{background:var(--rosa-forte)}
+
+/* Todos os links (pra quem tem pressa) */
+.painel{position:fixed;inset:0;z-index:5;background:rgba(42,26,31,.3);display:none;align-items:flex-end;justify-content:center}
+.painel.on{display:flex}
+.painel .folha{width:min(100%,540px);max-height:86svh;overflow:auto;background:var(--papel);border-radius:22px 22px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;animation:sobe .4s var(--ease) both}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}}
+.painel h2{font-family:var(--display);font-weight:400;font-size:2rem;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.painel h2 button{font:700 .8rem var(--sans);background:none;border:1px solid var(--linha);border-radius:99px;padding:8px 12px;cursor:pointer;color:var(--tinta)}
+.painel a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:13px 14px;font-weight:600;font-size:.94rem}
+.painel a small{display:block;font-weight:500;font-size:.78rem;color:var(--tinta-suave)}
+.painel a svg{color:var(--rosa)}
+noscript a{display:block;padding:10px 16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clap" viewBox="0 0 24 24"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10l-.6-3.2a1 1 0 0 1 .8-1.2L17.6 3a1 1 0 0 1 1.2.8L19.3 6.6 4 10zM8.5 4.8l2.2 3.6M13.6 3.9l2.2 3.6"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M4 20V4l16 16zM8 16v-3.5l3.5 3.5zM4 8h2M4 12h2"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M3 18h18M4.5 18a7.5 7.5 0 0 1 15 0M10 10.8V6.5a2 2 0 0 1 4 0v4.3M7.5 12.5 8.6 10M16.5 12.5 15.4 10"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3.5 11a1.5 1.5 0 0 1 1.5 1.5V14h14v-1.5a1.5 1.5 0 1 1 3 0V17a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 3.5 11zM5 18v2M19 18v2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5.2-3.2z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10.5 4 7 3.6 7 5.6S10 7 12 7c2 0 5 .6 5-1.4S13.5 4 12 7z"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.6-5.4 6-5.4s6 2 6 5.4M16 5a3 3 0 0 1 0 6M18 15c2 .6 3 2.2 3 5"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.7A8.2 8.2 0 1 1 8 19z"/><path d="M9 9.2c.2 2.4 2.6 5 5.4 5.5l1.2-1.3-1.9-1-.9.8c-1-.5-2-1.5-2.4-2.5l.8-.9-1-1.9z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="cab">
+    <div class="av"><img src="amanda.jpeg" alt="Amanda Moita" width="42" height="44"></div>
+    <div class="quem"><b>IA da <i>Amanda</i></b><span class="status" id="status">online agora</span></div>
+    <button class="todos" type="button" id="abrir-todos">Todos os links</button>
+  </header>
+
+  <main class="conversa" id="conversa" aria-live="polite" aria-label="Conversa com a IA da Amanda">
+    <span class="dia">Hoje</span>
+    <noscript>
+      <a href="https://reels.amandamoita.com.br/bio">Fábrica de Reels com IA</a>
+      <a href="https://lt.arquiteto10x.com.br/bio">Arquiteto 10X</a>
+      <a href="https://imobiliaria10x.amandamoita.com.br">Imobiliária 10X</a>
+      <a href="https://construcao10x.amandamoita.com.br/bio">Construção 10X</a>
+      <a href="https://interiores10x.amandamoita.com.br/bio">Interiores 10X</a>
+      <a href="https://ia.amandamoita.com.br">IA Sob Medida</a>
+      <a href="https://iasobmedida.amandamoita.com.br/">Aula gratuita</a>
+      <a href="/automacoes">Trabalhe comigo</a>
+    </noscript>
+  </main>
+
+  <form class="compor" id="compor" autocomplete="off">
+    <label class="selo" for="campo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Escreva sua mensagem</label>
+    <input id="campo" name="m" placeholder="Escreva o que você faz…" maxlength="120" enterkeyhint="send">
+    <button class="enviar" type="submit" aria-label="Enviar"><svg class="i"><use href="#i-send"/></svg></button>
+  </form>
+</div>
+
+<div class="painel" id="painel" role="dialog" aria-modal="true" aria-labelledby="t-todos">
+  <div class="folha" id="lista-todos">
+    <h2 id="t-todos">Todos os links <button type="button" id="fechar-todos">Voltar pro chat</button></h2>
+  </div>
+</div>
+
+<script>
+(() => {
+  const C = {
+    conteudo:    { nome: 'Fábrica de Reels', titulo: 'Fábrica de Reels <i>com IA</i>', icone: 'clap', num: '01', desc: 'Edite seus vídeos com IA em até 5 minutos. 14 skills de edição prontas para usar hoje.', href: 'https://reels.amandamoita.com.br/bio',
+                   fala: 'Pra quem grava: <b>seu vídeo editado com IA em até 5 minutos</b>. Seu lugar é a Fábrica de Reels.', eu: 'Crio conteúdo' },
+    arquitetura: { nome: 'Arquiteto 10X', titulo: 'Arquiteto <i>10X</i>', icone: 'ruler', num: '02', desc: 'Mais de 37 skills para escritórios de arquitetura: memorial, orçamento, contrato, 3D e muito mais.', href: 'https://lt.arquiteto10x.com.br/bio',
+                   fala: 'Pra quem projeta: <b>memorial, orçamento, contrato e 3D</b> saindo com IA, no seu padrão. Seu lugar é o Arquiteto 10X.', eu: 'Trabalho com arquitetura' },
+    corretor:    { nome: 'Imobiliária 10X', titulo: 'Imobiliária <i>10X</i>', icone: 'house', num: '03', desc: 'Anúncio do imóvel, decoração virtual, resposta para objeções e roteiro de vídeo com IA.', href: 'https://imobiliaria10x.amandamoita.com.br',
+                   fala: 'Pra quem vende imóvel: <b>anúncio, decoração virtual e resposta pra objeção</b> prontos com IA. Seu lugar é o Imobiliária 10X.', eu: 'Vendo imóveis' },
+    obra:        { nome: 'Construção 10X', titulo: 'Construção <i>10X</i>', icone: 'helmet', num: '04', desc: 'IA para quem toca obra: da gestão ao dia a dia no canteiro.', href: 'https://construcao10x.amandamoita.com.br/bio',
+                   fala: 'Pra quem toca obra: <b>IA na gestão e no dia a dia do canteiro</b>. Seu lugar é o Construção 10X.', eu: 'Toco obra' },
+    interiores:  { nome: 'Interiores 10X', titulo: 'Interiores <i>10X</i>', icone: 'sofa', num: '05', desc: 'IA para designers de interiores, do briefing à apresentação.', href: 'https://interiores10x.amandamoita.com.br/bio',
+                   fala: 'Pra quem cria ambientes: <b>do briefing à apresentação</b>, com IA. Seu lugar é o Interiores 10X.', eu: 'Faço interiores' },
+    empresa:     { nome: 'IA Sob Medida', titulo: 'IA Sob <i>Medida</i>', icone: 'code', num: '06', desc: 'Transforme tarefas e processos repetitivos em agentes e sistemas de IA feitos para você.', href: 'https://ia.amandamoita.com.br',
+                   fala: 'Pra quem tem empresa: <b>agentes e sistemas de IA feitos pro seu processo</b>. Dá pra aprender a fazer ou deixar a Amanda fazer por você.', eu: 'Tenho uma empresa' }
+  };
+  const AULA = { href: 'https://iasobmedida.amandamoita.com.br/', recursos: 'https://bio.amandamoita.com.br/recursos' };
+  const WA = 'https://wa.me/5586995213069?text=Oi%2C%20Amanda%21%20Vim%20pelo%20link%20da%20bio.';
+  const WA_TIME = 'https://wa.me/5586995213069?text=Oi%2C%20Amanda%21%20Quero%20saber%20sobre%20treinamentos%20de%20IA%20para%20minha%20empresa.';
+  const conversa = document.getElementById('conversa'), status = document.getElementById('status');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const espera = ms => new Promise(r => setTimeout(r, calmo ? 0 : ms));
+  let fila = Promise.resolve(), ocupado = false;
+
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const rola = () => conversa.scrollTo({ top: conversa.scrollHeight, behavior: calmo ? 'auto' : 'smooth' });
+  const poe = e => { conversa.appendChild(e); rola(); return e; };
+  const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+
+  async function bot(html, extra) {
+    status.textContent = 'digitando…';
+    const d = poe(el('div', 'digitando', '<i></i><i></i><i></i>'));
+    await espera(Math.min(1300, 420 + html.replace(/<[^>]+>/g, '').length * 11));
+    d.remove(); status.textContent = 'online agora';
+    if (html) poe(el('div', 'msg bot', html));
+    if (extra) { await espera(220); poe(extra); }
+  }
+  function eu(texto) { poe(el('div', 'msg eu')).textContent = texto; }
+  function opcoes(lista) {
+    const box = el('div', 'chips'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Respostas rápidas');
+    lista.forEach(([rotulo, acao]) => {
+      const b = el('button', 'chip'); b.type = 'button'; b.textContent = rotulo;
+      b.addEventListener('click', () => { if (ocupado) return; box.classList.add('usado'); eu(rotulo); roda(acao); });
+      box.appendChild(b);
+    });
+    poe(box);
+  }
+  function cartao(k) {
+    const c = C[k], a = el('a', 'card'); a.href = c.href;
+    a.innerHTML = `<div class="faixa"><span class="grande">${c.num}</span>${ico(c.icone)}</div><div class="corpo"><span class="selo">Feito pra você</span><h3>${c.titulo}</h3><p>${c.desc}</p><span class="cta">Conhecer o ${c.nome} ${ico('arrow')}</span></div>`;
+    return a;
+  }
+  function cartaoAula() {
+    const a = el('a', 'card'); a.href = AULA.href;
+    a.innerHTML = `<div class="faixa"><span class="grande">0,00</span>${ico('play')}</div><div class="corpo"><span class="selo">Aula gratuita</span><h3>Crie seu primeiro <i>agente de IA</i></h3><p>Os primeiros passos para construir o seu agente de IA.</p><span class="cta">Assistir à aula grátis ${ico('arrow')}</span></div>`;
+    return a;
+  }
+  function cartaoTrabalhe() {
+    const a = el('a', 'card escuro'); a.href = '/automacoes';
+    a.innerHTML = `<svg class="arcos" viewBox="0 0 150 150" aria-hidden="true"><path d="M150 30a120 120 0 0 0-120 120"/><path d="M150 60a90 90 0 0 0-90 90"/><path d="M150 90a60 60 0 0 0-60 60"/></svg><div class="corpo"><span class="selo">Trabalhe com a Amanda</span><h3>Implemente IA <i>no seu negócio.</i></h3><p>Sistemas feitos para a sua necessidade, pra gastar menos e faturar mais com IA.</p><span class="cta">Quero trabalhar com você ${ico('arrow')}</span></div>`;
+    return a;
+  }
+  function trilho(excluir) {
+    const t = el('div', 'trilho'); t.setAttribute('aria-label', 'Todos os cursos');
+    Object.entries(C).filter(([k]) => k !== excluir).forEach(([, c]) => {
+      const a = el('a', 'mini'); a.href = c.href;
+      a.innerHTML = `<span class="selo">${c.num}</span><h4>${c.titulo}</h4><p>${c.desc}</p><span class="vai">Conhecer ↗</span>`;
+      t.appendChild(a);
+    });
+    return t;
+  }
+  function contatos() {
+    const d = el('div', 'links');
+    d.innerHTML = `<a href="${WA}">${ico('wa')}WhatsApp</a><a href="https://www.instagram.com/amandamoita.ia/">${ico('ig')}Instagram</a><a href="https://www.youtube.com/channel/UC2n0USRgEORXLqyUY9KZptA">${ico('yt')}YouTube</a><a href="${WA_TIME}">${ico('team')}Treinar meu time</a>`;
+    return d;
+  }
+  const DEPOIS = k => [['Aula grátis', 'aula'], ['Ver outros cursos', 'outros:' + k], ['Trabalhar com a Amanda', 'trabalhe'], ['Falar com a Amanda', 'contato']];
+  const PERFIS = [['Arquitetura', 'arquitetura'], ['Vendo imóveis', 'corretor'], ['Toco obra', 'obra'], ['Interiores', 'interiores'], ['Crio conteúdo', 'conteudo'], ['Tenho uma empresa', 'empresa'], ['Só quero algo grátis', 'aula']];
+
+  function roda(acao) {
+    fila = fila.then(async () => {
+      ocupado = true;
+      const [tipo, arg] = acao.split(':');
+      if (C[tipo]) {
+        await bot(C[tipo].fala, cartao(tipo));
+        if (tipo === 'empresa') await bot('E se preferir que a gente faça por você:', cartaoTrabalhe());
+        await bot('Quer ver mais alguma coisa?'); opcoes(DEPOIS(tipo));
+      } else if (tipo === 'aula') {
+        await bot('Começa por aqui, é <b>de graça</b>:', cartaoAula());
+        await bot(`E tem guias e PDFs com o passo a passo dos vídeos: <a href="${AULA.recursos}" style="color:var(--rosa);font-weight:700;text-decoration:underline">recursos gratuitos ↗</a>`);
+        opcoes([['Ver os cursos', 'outros:'], ['Falar com a Amanda', 'contato']]);
+      } else if (tipo === 'outros') {
+        await bot('Aqui estão todos. Arrasta pro lado →', trilho(arg));
+        opcoes([['Aula grátis', 'aula'], ['Falar com a Amanda', 'contato']]);
+      } else if (tipo === 'trabalhe') {
+        await bot('A Amanda e o time implementam IA no seu negócio:', cartaoTrabalhe());
+        opcoes([['Ver os cursos', 'outros:'], ['Falar com a Amanda', 'contato']]);
+      } else if (tipo === 'contato') {
+        await bot('É só escolher o canal. A Amanda responde pessoalmente no WhatsApp:', contatos());
+        opcoes([['Ver os cursos', 'outros:'], ['Aula grátis', 'aula']]);
+      } else {
+        await bot('Ainda tô aprendendo essa 😅 Toca na opção mais perto do que você faz:'); opcoes(PERFIS);
+      }
+      ocupado = false;
+      document.getElementById('campo').placeholder = 'Pergunte outra coisa…';
+    });
+  }
+
+  // "Entendimento" por palavras-chave, sem enviar nada pra fora
+  const REGRAS = [
+    [/corret|imove|imobili|apartament|aluguel|creci|lancamento/, 'corretor'],
+    [/arquitet|projet|escritorio de arq|planta|memorial|urbanis/, 'arquitetura'],
+    [/obra|constru|engenh|canteiro|empreit|reforma|pedreir|mestre/, 'obra'],
+    [/interior|decora|design de inter|ambient|marcenar|moveis/, 'interiores'],
+    [/reel|video|conteudo|criador|influenc|instagram|tiktok|youtube|editar|edicao|gravo/, 'conteudo'],
+    [/empresa|negocio|loja|clinica|consultorio|automa|processo|agente|atendimento|vendas|equipe|time/, 'empresa'],
+    [/gratis|gratuit|aula|free|comecar|iniciante/, 'aula'],
+    [/contrat|trabalhar com|implement|servico/, 'trabalhe'],
+    [/whats|contato|falar|telefone|direct/, 'contato'],
+    [/curso|todos|link|opcoes/, 'outros:']
+  ];
+  document.getElementById('compor').addEventListener('submit', e => {
+    e.preventDefault();
+    const campo = document.getElementById('campo'), t = campo.value.trim();
+    if (!t || ocupado) return;
+    campo.value = '';
+    document.querySelectorAll('.chips:not(.usado)').forEach(c => c.classList.add('usado'));
+    eu(t);
+    const norm = t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const achou = REGRAS.find(([re]) => re.test(norm));
+    roda(achou ? achou[1] : '?');
+  });
+
+  // Painel com todos os links, pra quem tem pressa
+  const painel = document.getElementById('painel'), listaTodos = document.getElementById('lista-todos');
+  const itens = [...Object.values(C).map(c => [c.nome, c.desc, c.href]), ['Aula gratuita', 'Crie seu primeiro agente de IA', AULA.href], ['Recursos gratuitos', 'Guias e PDFs dos tutoriais', AULA.recursos], ['Trabalhe comigo', 'Implemente IA no seu negócio', '/automacoes'], ['Treinamento de IA pro seu time', 'Fale no WhatsApp', WA_TIME], ['YouTube', 'Meu canal', 'https://www.youtube.com/channel/UC2n0USRgEORXLqyUY9KZptA'], ['Instagram', '@amandamoita.ia', 'https://www.instagram.com/amandamoita.ia/'], ['WhatsApp', 'Falar com a Amanda', WA]];
+  itens.forEach(([n, d, h]) => { const a = el('a', null, `<span>${n}<small>${d}</small></span>${ico('arrow')}`); a.href = h; listaTodos.appendChild(a); });
+  document.getElementById('abrir-todos').addEventListener('click', () => { painel.classList.add('on'); document.getElementById('fechar-todos').focus(); });
+  document.getElementById('fechar-todos').addEventListener('click', () => painel.classList.remove('on'));
+  painel.addEventListener('click', e => { if (e.target === painel) painel.classList.remove('on'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') painel.classList.remove('on'); });
+
+  // Abertura da conversa (ou direto num público com ?p=)
+  const apelidos = { arquiteta: 'arquitetura', arquiteto: 'arquitetura', imobiliaria: 'corretor', corretora: 'corretor', imoveis: 'corretor', construcao: 'obra', construtora: 'obra', engenharia: 'obra', reels: 'conteudo', criador: 'conteudo', negocio: 'empresa' };
+  let p = (new URLSearchParams(location.search).get('p') || '').toLowerCase(); p = apelidos[p] || p;
+  fila = fila.then(async () => {
+    ocupado = true;
+    await espera(350);
+    await bot('Oi! 👋 Eu sou a <b>IA da Amanda</b>.');
+    if (C[p]) { await bot('Vi que você veio pelo post. Separei isso pra você:'); ocupado = false; roda(p); return; }
+    await bot('Me conta: o que você faz? Em dois toques eu te mostro por onde começar.');
+    opcoes(PERFIS);
+    ocupado = false;
+  });
+})();
+</script>
+</body>
+</html>

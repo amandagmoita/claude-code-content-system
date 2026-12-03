@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amanda Moita · @amandamoita.ia</title>
+<meta name="description" content="Cursos, aula gratuita e implementação de IA para o seu negócio, com Amanda Moita.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* VERSÃO 4 · PERFIL COM STORIES E FEED
+   A bio tem o jeito de um perfil: foto com anel de stories, destaques, botões e um feed em grade.
+   Tocar na foto ou num destaque abre stories em tela cheia (barra de progresso, toque pra avançar, segurar pra pausar).
+   O primeiro story tem uma enquete "O que você faz?" que leva direto ao curso certo.
+   Cada post do feed abre com legenda e botão do curso; dois toques na imagem soltam o coração.
+   Cores: degradê do Instagram. Sem logo, sem selo de verificado e sem números inventados. */
+:root{
+  --amarelo:#feda75; --laranja:#fa7e1e; --rosa:#d62976; --roxo:#962fbc; --azul:#4f5bd5;
+  --grad:linear-gradient(45deg,var(--amarelo) 0%,var(--laranja) 25%,var(--rosa) 50%,var(--roxo) 75%,var(--azul) 100%);
+  --tinta:#121212; --suave:#737373; --linha:#dbdbdb; --fundo:#ffffff; --cinza:#efefef;
+  --display:"Instrument Serif","Times New Roman",Georgia,serif;
+  --sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html.travada{overflow:hidden}
+body{margin:0;background:#fafafa;color:var(--tinta);font-family:var(--sans);font-size:15px;line-height:1.4}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.pagina{max-width:480px;margin:0 auto;background:var(--fundo);min-height:100svh;box-shadow:0 0 0 1px var(--linha)}
+
+/* barra do topo */
+.barra{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.barra b{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.barra .tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* cabeçalho do perfil */
+.perfil{padding:6px 16px 0}
+.linha1{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.anel{position:relative;width:96px;height:96px;border-radius:50%;padding:4px;border:0;background:var(--grad);cursor:pointer;display:block}
+.anel::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,var(--amarelo),var(--laranja),var(--rosa),var(--roxo),var(--azul),var(--amarelo));z-index:-1;opacity:0;filter:blur(8px)}
+.anel img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:46% 22%;border:3px solid var(--fundo);display:block;background:var(--cinza)}
+.anel.visto{background:var(--linha)}
+.ao-vivo{position:absolute;left:50%;bottom:-6px;translate:-50% 0;background:var(--grad);color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:5px;border:2px solid var(--fundo);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  .anel:not(.visto){animation:respira 2.4s ease-in-out infinite}
+  .anel:not(.visto)::before{animation:brilho 2.4s ease-in-out infinite}
+  @keyframes respira{50%{transform:scale(1.04)}}
+  @keyframes brilho{50%{opacity:.7}}
+}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.numeros a{display:grid;gap:0;padding:4px 0;border-radius:8px}
+.numeros b{font-size:1.15rem;font-weight:800}
+.numeros span{font-size:.82rem;color:var(--tinta)}
+.nome{margin:12px 0 0;font-weight:700;font-size:.95rem}
+.cat{color:var(--suave);font-size:.85rem}
+.bio{margin:4px 0 0;font-size:.92rem;line-height:1.4}
+.bio i{font-family:var(--display);font-size:1.12rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:2px}
+.botoes{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border-radius:9px;font-weight:700;font-size:.88rem;background:var(--cinza);border:0;cursor:pointer;padding:0 14px}
+.btn.forte{background:var(--grad);color:#fff;background-size:160% 160%}
+.btn svg{width:18px;height:18px}
+
+/* destaques */
+.destaques{display:flex;gap:14px;overflow-x:auto;padding:18px 16px 14px;scrollbar-width:none}
+.destaques::-webkit-scrollbar{display:none}
+.dest{flex:none;width:68px;display:grid;justify-items:center;gap:6px;background:none;border:0;cursor:pointer;padding:0}
+.dest .circ{width:66px;height:66px;border-radius:50%;padding:2.5px;background:var(--grad)}
+.dest .circ span{width:100%;height:100%;border-radius:50%;border:2.5px solid var(--fundo);display:grid;place-items:center;color:#fff}
+.dest .circ svg{width:26px;height:26px}
+.dest small{font-size:.74rem;font-weight:500;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dest.visto .circ{background:var(--linha)}
+
+/* abas */
+.abas{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linha)}
+.aba{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;background:none;border:0;border-top:1.5px solid transparent;margin-top:-1px;color:var(--suave);cursor:pointer;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.aba svg{width:20px;height:20px}
+.aba[aria-selected="true"]{color:var(--tinta);border-top-color:var(--tinta)}
+
+/* feed */
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.post{position:relative;aspect-ratio:1;border:0;padding:0;cursor:pointer;overflow:hidden;background:var(--cinza)}
+.post:hover .art{filter:brightness(.92)}
+.post .fixo{position:absolute;top:6px;right:6px;width:16px;height:16px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));z-index:2}
+@media(prefers-reduced-motion:no-preference){.post{animation:aparece .5s var(--ease) both;animation-delay:calc(var(--n) * 45ms)}@keyframes aparece{from{opacity:0;transform:scale(.94)}}}
+
+/* arte dos posts (escala com o tamanho) */
+.art{position:absolute;inset:0;container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;padding:8cqw;color:#fff;text-align:left;transition:filter .2s}
+.art .k{font-weight:800;font-size:7cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.art .t{font-family:var(--display);font-weight:400;font-size:16.5cqw;line-height:.92;letter-spacing:-.01em}
+.art .t i{font-style:italic}
+.art svg{width:16cqw;height:16cqw;stroke-width:1.6}
+.art.foto{padding:0}
+.art.foto img{width:100%;height:100%;object-fit:cover;object-position:46% 22%}
+.art.foto .t{position:absolute;left:8cqw;right:8cqw;bottom:7cqw;text-shadow:0 1cqw 4cqw rgba(0,0,0,.45)}
+.art.escuro{background:#121212}
+.art.escuro .t i,.art.claro .t i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:2cqw}
+.art.claro{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linha)}
+.art.claro svg{color:var(--rosa)}
+.links-lista{display:grid;gap:8px;padding:14px 16px 20px}
+.links-lista a{display:flex;align-items:center;gap:12px;border:1px solid var(--linha);border-radius:12px;padding:12px 14px}
+.links-lista a .mini{width:44px;height:44px;border-radius:10px;position:relative;overflow:hidden;flex-shrink:0}
+.links-lista a .mini .art{padding:0;display:grid;place-items:center}
+.links-lista a .mini .art > :not(svg){display:none}
+.links-lista a .mini .art svg{width:22px;height:22px}
+.links-lista a .mini .art.foto img{display:block}
+[hidden]{display:none!important}
+.links-lista b{display:block;font-size:.92rem}
+.links-lista small{color:var(--suave);font-size:.8rem}
+.links-lista .go{width:18px;height:18px;margin-left:auto;color:var(--suave)}
+footer{padding:18px 16px 26px;color:var(--suave);font-size:.78rem;text-align:center}
+
+/* post aberto */
+.veu{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.veu.on{display:flex}
+.cartao{width:min(100%,440px);max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:14px;animation:surge .3s var(--ease) both}
+@keyframes surge{from{opacity:0;transform:scale(.96)}}
+.c-topo{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.c-topo img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:46% 22%;padding:2px;background:var(--grad)}
+.c-topo b{font-size:.88rem;flex:1}
+.c-topo button{background:none;border:0;cursor:pointer;padding:4px;display:grid}
+.c-img{position:relative;aspect-ratio:1;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.coracao{position:absolute;left:50%;top:50%;width:30%;height:30%;translate:-50% -50%;opacity:0;pointer-events:none;fill:#fff;stroke:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.coracao.pula{animation:coracao .9s var(--ease) both}
+@keyframes coracao{0%{opacity:0;transform:scale(.2)}15%{opacity:1;transform:scale(1.15)}30%{transform:scale(.95)}45%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-14px)}}
+.acoes{display:flex;gap:14px;padding:10px 12px 4px}
+.acoes button{background:none;border:0;padding:0;cursor:pointer;display:grid}
+.acoes .salvar{margin-left:auto}
+.curtir.on svg{fill:#ff3040;stroke:#ff3040}
+@media(prefers-reduced-motion:no-preference){.curtir.on svg{animation:bate .35s var(--ease)}@keyframes bate{50%{transform:scale(1.25)}}}
+.curtidas{padding:2px 12px 0;font-size:.85rem;font-weight:700;min-height:1.2em}
+.legenda{padding:4px 12px 4px;font-size:.9rem}
+.legenda b{margin-right:4px}
+.dica{padding:0 12px;color:var(--suave);font-size:.78rem}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px;min-height:48px;border-radius:10px;background:var(--grad);color:#fff;font-weight:800;font-size:.96rem}
+.cta svg{width:18px;height:18px}
+
+/* stories */
+.stories{position:fixed;inset:0;z-index:30;background:#000;display:none;align-items:center;justify-content:center}
+.stories.on{display:flex}
+.tela{position:relative;width:100vw;height:100svh;overflow:hidden;border-radius:0;container-type:size;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(min-width:600px){.tela{border-radius:12px;height:min(94svh,calc(100vw * 16 / 9));width:min(100vw,calc(94svh * 9 / 16))}}
+.quadro{position:absolute;inset:0;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:3.5cqh;padding:16cqh 8cqw 22cqh}
+.quadro .k{font-weight:800;font-size:3.6cqw;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.quadro .t{font-family:var(--display);font-weight:400;font-size:13.5cqw;line-height:.95;letter-spacing:-.01em;margin:0}
+.quadro .t i{font-style:italic}
+.quadro p{margin:0;font-size:4.6cqw;line-height:1.35;font-weight:500;max-width:86cqw}
+.quadro .grande-ico{width:18cqw;height:18cqw;stroke-width:1.4}
+.quadro.foto{padding:0;justify-content:flex-end}
+.quadro.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 20%}
+.quadro.foto::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.quadro.foto .por-cima{position:relative;z-index:1;padding:0 8cqw 24cqh;display:grid;gap:2.4cqh}
+.progresso{position:absolute;top:calc(1.6cqh + env(safe-area-inset-top,0px));left:2.4cqw;right:2.4cqw;display:flex;gap:1cqw;z-index:3}
+.progresso span{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.38);overflow:hidden}
+.progresso span i{display:block;height:100%;width:0;background:#fff}
+.s-topo{position:absolute;top:calc(3.6cqh + env(safe-area-inset-top,0px));left:3.4cqw;right:2cqw;display:flex;align-items:center;gap:2.4cqw;z-index:3;color:#fff;font-size:3.6cqw;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.s-topo img{width:8.4cqw;height:8.4cqw;border-radius:50%;object-fit:cover;object-position:46% 22%}
+.s-topo small{font-weight:500;opacity:.8}
+.s-topo .sp{flex:1}
+.s-topo button{background:none;border:0;color:#fff;cursor:pointer;padding:2cqw;display:grid}
+.s-topo button svg{width:7cqw;height:7cqw}
+.toques{position:absolute;inset:12cqh 0 20cqh;display:grid;grid-template-columns:1fr 2fr;z-index:2}
+.toques button{background:none;border:0;cursor:pointer}
+.adesivo{position:absolute;left:50%;bottom:calc(7cqh + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:4;display:inline-flex;align-items:center;gap:2cqw;background:#fff;color:#121212;border-radius:2.4cqw;padding:2.6cqw 4.6cqw;font-weight:800;font-size:4cqw;box-shadow:0 1cqw 4cqw rgba(0,0,0,.25);white-space:nowrap}
+.adesivo svg{width:5cqw;height:5cqw;color:var(--azul)}
+@media(prefers-reduced-motion:no-preference){.adesivo{animation:flutua 2.2s ease-in-out infinite}@keyframes flutua{50%{transform:translateY(-1.2cqh)}}}
+.enquete{background:#fff;color:var(--tinta);border-radius:4cqw;padding:4cqw;display:grid;gap:2cqw;box-shadow:0 1.6cqw 6cqw rgba(0,0,0,.25);rotate:-2deg;position:relative;z-index:4;width:100%}
+.enquete b{font-size:4.6cqw;text-align:center;padding-bottom:1cqw}
+.enquete button{display:flex;align-items:center;gap:2.4cqw;background:var(--cinza);border:0;border-radius:2.4cqw;padding:2.8cqw 3.4cqw;font-weight:700;font-size:3.9cqw;cursor:pointer;text-align:left;position:relative;overflow:hidden}
+.enquete button svg{width:5.2cqw;height:5.2cqw;color:var(--rosa)}
+.enquete button:hover{background:#e4e4e4}
+.enquete button.escolhido{background:var(--grad);color:#fff}
+.enquete button.escolhido svg{color:#fff}
+.legenda-s{position:absolute;left:0;right:0;bottom:calc(2.4cqh + env(safe-area-inset-bottom,0px));text-align:center;color:rgba(255,255,255,.7);font-size:3cqw;z-index:3}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clap" viewBox="0 0 24 24"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10l-.6-3.2a1 1 0 0 1 .8-1.2L17.6 3a1 1 0 0 1 1.2.8L19.3 6.6 4 10zM8.5 4.8l2.2 3.6M13.6 3.9l2.2 3.6"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M4 20V4l16 16zM8 16v-3.5l3.5 3.5zM4 8h2M4 12h2"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M3 18h18M4.5 18a7.5 7.5 0 0 1 15 0M10 10.8V6.5a2 2 0 0 1 4 0v4.3M7.5 12.5 8.6 10M16.5 12.5 15.4 10"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3.5 11a1.5 1.5 0 0 1 1.5 1.5V14h14v-1.5a1.5 1.5 0 1 1 3 0V17a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 3.5 11zM5 18v2M19 18v2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5.2-3.2z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10.5 4 7 3.6 7 5.6S10 7 12 7c2 0 5 .6 5-1.4S13.5 4 12 7z"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.6-5.4 6-5.4s6 2 6 5.4M16 5a3 3 0 0 1 0 6M18 15c2 .6 3 2.2 3 5"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 20.5 12z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 3 10.2 14.3M21.5 3l-7 18-4.3-6.7L3.5 10z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4v2H6v-2l4-4zM12 15v6" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.7A8.2 8.2 0 1 1 8 19z"/><path d="M9 9.2c.2 2.4 2.6 5 5.4 5.5l1.2-1.3-1.9-1-.9.8c-1-.5-2-1.5-2.4-2.5l.8-.9-1-1.9z"/></symbol>
+  <symbol id="i-follow" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/></symbol>
+</svg>
+
+<div class="pagina">
+  <header class="barra"><b>amandamoita.ia</b><span class="tag">link na bio</span></header>
+
+  <section class="perfil">
+    <div class="linha1">
+      <button class="anel" id="anel" type="button" aria-label="Ver os stories da Amanda">
+        <img src="amanda.jpeg" alt="Amanda Moita" width="88" height="88">
+        <span class="ao-vivo">Stories</span>
+      </button>
+      <div class="numeros">
+        <a href="#feed-area"><b>6</b><span>cursos</span></a>
+        <a href="#feed-area" data-abre="aula"><b>2</b><span>grátis</span></a>
+        <a href="/automacoes"><b>1</b><span>implementação</span></a>
+      </div>
+    </div>
+    <p class="nome">Amanda Moita</p>
+    <div class="cat">IA aplicada aos negócios</div>
+    <p class="bio">IA para colocar suas ideias em prática e seu negócio <i>em movimento.</i><br>↓ toca na minha foto: tem um story pra você</p>
+    <div class="botoes">
+      <a class="btn forte" href="https://www.instagram.com/amandamoita.ia/"><svg class="i"><use href="#i-follow"/></svg>Seguir</a>
+      <a class="btn" href="https://wa.me/5586995213069?text=Oi%2C%20Amanda%21%20Vim%20pelo%20link%20da%20bio.">Mensagem</a>
+      <a class="btn" href="https://www.youtube.com/channel/UC2n0USRgEORXLqyUY9KZptA" aria-label="Meu canal no YouTube"><svg class="i"><use href="#i-yt"/></svg></a>
+    </div>
+  </section>
+
+  <nav class="destaques" id="destaques" aria-label="Destaques"></nav>
+
+  <div class="abas" role="tablist">
+    <button class="aba" role="tab" aria-selected="true" aria-controls="feed-area" id="aba-feed"><svg class="i"><use href="#i-grid"/></svg>Posts</button>
+    <button class="aba" role="tab" aria-selected="false" aria-controls="links-area" id="aba-links"><svg class="i"><use href="#i-list"/></svg>Links</button>
+  </div>
+  <div class="feed" id="feed-area" role="tabpanel" aria-labelledby="aba-feed"></div>
+  <div class="links-lista" id="links-area" role="tabpanel" aria-labelledby="aba-links" hidden></div>
+  <footer>Amanda Moita · IA que cabe na sua rotina</footer>
+</div>
+
+<!-- post aberto -->
+<div class="veu" id="veu" role="dialog" aria-modal="true" aria-label="Post">
+  <article class="cartao" id="cartao">
+    <div class="c-topo"><img src="amanda.jpeg" alt=""><b>amandamoita.ia</b><button type="button" id="fecha-post" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="c-img" id="c-img"><svg class="coracao" id="coracao" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></div>
+    <div class="acoes">
+      <button type="button" class="curtir" id="curtir" aria-label="Curtir" aria-pressed="false"><svg class="i"><use href="#i-heart"/></svg></button>
+      <a id="comentar" aria-label="Comentar no WhatsApp" href="#"><svg class="i"><use href="#i-chat"/></svg></a>
+      <button type="button" id="compartilhar" aria-label="Compartilhar"><svg class="i"><use href="#i-send"/></svg></button>
+      <button type="button" class="salvar" aria-label="Salvar"><svg class="i"><use href="#i-save"/></svg></button>
+    </div>
+    <div class="curtidas" id="curtidas"></div>
+    <p class="legenda" id="legenda"></p>
+    <p class="dica">toque duas vezes na imagem pra curtir</p>
+    <a class="cta" id="c-cta" href="#"></a>
+  </article>
+</div>
+
+<!-- stories -->
+<div class="stories" id="stories" role="dialog" aria-modal="true" aria-label="Stories">
+  <div class="tela" id="tela">
+    <div class="progresso" id="progresso"></div>
+    <div class="s-topo"><img src="amanda.jpeg" alt=""><span>amandamoita.ia <small id="s-nome"></small></span><span class="sp"></span><button type="button" id="fecha-st" aria-label="Fechar stories"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div id="quadro"></div>
+    <div class="toques"><button type="button" id="volta" aria-label="Story anterior"></button><button type="button" id="avanca" aria-label="Próximo story"></button></div>
+    <span class="legenda-s" id="legenda-s">toque pra avançar · segure pra pausar</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const FOTO = 'amanda.jpeg';
+  const G = {
+    todo: 'linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbc 75%,#4f5bd5)',
+    lr: 'linear-gradient(135deg,#fa7e1e,#d62976)', rr: 'linear-gradient(135deg,#d62976,#962fbc)',
+    ra: 'linear-gradient(135deg,#962fbc,#4f5bd5)', al: 'linear-gradient(135deg,#feda75,#fa7e1e)',
+    ar: 'linear-gradient(160deg,#4f5bd5,#d62976)', la: 'linear-gradient(135deg,#fa7e1e,#feda75 70%)'
+  };
+  const WA = 'https://wa.me/5586995213069?text=';
+  // Cada curso: destaque + post + story.
+  const ITENS = [
+    { id: 'aula', destaque: 'Grátis', icone: 'play', bg: G.todo, k: 'Aula gratuita', t: 'Seu primeiro <i>agente de IA</i>', desc: 'Os primeiros passos para entender o que você precisa fazer para construir o seu agente de IA.', cta: 'Assistir à aula grátis', href: 'https://iasobmedida.amandamoita.com.br/', fixo: true },
+    { id: 'conteudo', destaque: 'Reels', icone: 'clap', bg: G.lr, k: 'Fábrica de Reels', t: 'Reel editado em <i>5 minutos</i>', desc: 'Edite seus vídeos com IA em até 5 minutos. 14 skills de edição prontas para instalar e usar hoje mesmo.', cta: 'Conhecer a Fábrica de Reels', href: 'https://reels.amandamoita.com.br/bio', fixo: true },
+    { id: 'corretor', destaque: 'Imóveis', icone: 'house', bg: G.rr, k: 'Imobiliária 10X', t: 'O anúncio que <i>se escreve sozinho</i>', desc: 'IA para corretores e imobiliárias: anúncio do imóvel, decoração virtual, resposta para objeções e roteiro de vídeo.', cta: 'Conhecer o Imobiliária 10X', href: 'https://imobiliaria10x.amandamoita.com.br', fixo: true },
+    { id: 'foto', icone: 'spark', foto: true, k: '', t: 'Oi, eu sou a <i>Amanda</i>', desc: 'Eu ensino IA pra colocar suas ideias em prática. Me segue que todo dia tem coisa nova por lá.', cta: 'Seguir @amandamoita.ia', href: 'https://www.instagram.com/amandamoita.ia/' },
+    { id: 'arquitetura', destaque: 'Arquitetura', icone: 'ruler', bg: G.ra, k: 'Arquiteto 10X', t: '37 skills pra quem <i>projeta</i>', desc: 'Mais de 37 skills para escritórios de arquitetura: memorial, orçamento, contrato, 3D e muito mais.', cta: 'Conhecer o Arquiteto 10X', href: 'https://lt.arquiteto10x.com.br/bio' },
+    { id: 'trabalhe', destaque: 'Contratar', icone: 'spark', escuro: true, k: 'Trabalhe comigo', t: 'IA implementada <i>no seu negócio</i>', desc: 'Sistemas feitos para a sua necessidade, pra você gastar menos e faturar mais com IA no dia a dia.', cta: 'Quero trabalhar com você', href: '/automacoes' },
+    { id: 'obra', destaque: 'Obra', icone: 'helmet', bg: G.al, k: 'Construção 10X', t: 'IA no <i>canteiro</i>', desc: 'IA para quem toca obra: da gestão ao dia a dia no canteiro.', cta: 'Conhecer o Construção 10X', href: 'https://construcao10x.amandamoita.com.br/bio' },
+    { id: 'interiores', destaque: 'Interiores', icone: 'sofa', bg: G.ar, k: 'Interiores 10X', t: 'Do briefing <i>ao living</i>', desc: 'IA para designers de interiores, do briefing à apresentação.', cta: 'Conhecer o Interiores 10X', href: 'https://interiores10x.amandamoita.com.br/bio' },
+    { id: 'empresa', destaque: 'Sob medida', icone: 'code', claro: true, k: 'IA Sob Medida', t: 'Tarefa repetitiva <i>vira agente</i>', desc: 'Transforme tarefas e processos repetitivos em agentes e sistemas de IA feitos para você.', cta: 'Conhecer o IA Sob Medida', href: 'https://ia.amandamoita.com.br' },
+    { id: 'recursos', icone: 'gift', bg: G.la, k: 'Recursos gratuitos', t: 'Guias e <i>PDFs</i>', desc: 'Guias e PDFs com o passo a passo dos tutoriais dos meus vídeos.', cta: 'Pegar os recursos', href: 'https://bio.amandamoita.com.br/recursos' },
+    { id: 'time', icone: 'team', escuro: true, k: 'Pra empresas', t: 'Treinamento de IA <i>pro seu time</i>', desc: 'Treinamento de IA para a sua equipe, no formato da sua empresa. Me chama no WhatsApp.', cta: 'Falar sobre treinamento', href: WA + 'Oi%2C%20Amanda%21%20Quero%20saber%20sobre%20treinamentos%20de%20IA%20para%20minha%20empresa.' },
+    { id: 'youtube', icone: 'yt', bg: G.ra, k: 'YouTube', t: 'Tutorial <i>completo</i>', desc: 'No meu canal tem os tutoriais completos, do zero, no seu ritmo.', cta: 'Ver o canal', href: 'https://www.youtube.com/channel/UC2n0USRgEORXLqyUY9KZptA' }
+  ];
+  const POR_ID = Object.fromEntries(ITENS.map(x => [x.id, x]));
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+  const $ = id => document.getElementById(id);
+
+  function arte(x) {
+    if (x.foto) return `<div class="art foto"><img src="${FOTO}" alt=""><span class="t">${x.t}</span></div>`;
+    const cls = x.escuro ? ' escuro' : x.claro ? ' claro' : '';
+    const st = x.bg ? ` style="background:${x.bg}"` : '';
+    return `<div class="art${cls}"${st}><span class="k">${x.k}</span><span class="t">${x.t}</span>${ico(x.icone)}</div>`;
+  }
+
+  // feed
+  $('feed-area').innerHTML = ITENS.map((x, n) => `<button class="post" type="button" style="--n:${n}" data-id="${x.id}" aria-label="${x.k || 'Amanda'}: ${x.t.replace(/<[^>]+>/g, '')}">${x.fixo ? `<svg class="fixo" viewBox="0 0 24 24"><use href="#i-pin"/></svg>` : ''}${arte(x)}</button>`).join('');
+  // lista simples
+  $('links-area').innerHTML = ITENS.map(x => `<a href="${x.href}"><span class="mini">${arte(x)}</span><span><b>${x.k || 'Instagram'}</b><small>${x.desc.slice(0, 64)}${x.desc.length > 64 ? '…' : ''}</small></span><svg class="i go"><use href="#i-arrow"/></svg></a>`).join('');
+  // destaques
+  const DEST = ITENS.filter(x => x.destaque);
+  $('destaques').innerHTML = DEST.map(x => `<button class="dest" type="button" data-st="${x.id}"><span class="circ"><span style="background:${x.bg || (x.escuro ? '#121212' : '#fff')};${x.claro ? 'color:#d62976' : ''}">${ico(x.icone)}</span></span><small>${x.destaque}</small></button>`).join('');
+
+  // abas
+  const abas = [$('aba-feed'), $('aba-links')];
+  abas.forEach(a => a.addEventListener('click', () => {
+    abas.forEach(b => b.setAttribute('aria-selected', String(b === a)));
+    $('feed-area').hidden = a.id !== 'aba-feed'; $('links-area').hidden = a.id !== 'aba-links';
+  }));
+
+  // ---------- post aberto ----------
+  const veu = $('veu'), cImg = $('c-img'), coracao = $('coracao'), curtir = $('curtir');
+  let postAtual = null, ultimoToque = 0, origem = null;
+  function abrePost(id, de) {
+    const x = POR_ID[id]; if (!x) return;
+    postAtual = x; origem = de || null;
+    cImg.querySelector('.art')?.remove();
+    cImg.insertAdjacentHTML('afterbegin', arte(x));
+    $('legenda').innerHTML = `<b>amandamoita.ia</b>${x.desc}`;
+    $('c-cta').innerHTML = `${x.cta} ${ico('arrow')}`; $('c-cta').href = x.href;
+    $('comentar').href = WA + encodeURIComponent(`Oi, Amanda! Vi o post sobre ${x.k || 'você'} no link da bio.`);
+    marca(localStorage.getItem('curtiu-' + x.id) === '1', false);
+    veu.classList.add('on'); document.documentElement.classList.add('travada');
+    $('c-cta').focus({ preventScroll: true });
+  }
+  function fechaPost() { veu.classList.remove('on'); document.documentElement.classList.remove('travada'); origem?.focus({ preventScroll: true }); }
+  function marca(on, animar) {
+    curtir.classList.toggle('on', on); curtir.setAttribute('aria-pressed', String(on));
+    $('curtidas').textContent = on ? 'Você curtiu isso' : '';
+    if (postAtual) { try { localStorage.setItem('curtiu-' + postAtual.id, on ? '1' : '0'); } catch {} }
+    if (on && animar) { coracao.classList.remove('pula'); void coracao.offsetWidth; coracao.classList.add('pula'); }
+  }
+  cImg.addEventListener('click', () => { const t = Date.now(); if (t - ultimoToque < 320) marca(true, true); ultimoToque = t; });
+  curtir.addEventListener('click', () => marca(!curtir.classList.contains('on'), true));
+  $('compartilhar').addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    try { if (navigator.share) await navigator.share({ title: 'Amanda Moita', url }); else { await navigator.clipboard.writeText(url); $('curtidas').textContent = 'Link copiado ✓'; } } catch {}
+  });
+  $('fecha-post').addEventListener('click', fechaPost);
+  veu.addEventListener('click', e => { if (e.target === veu) fechaPost(); });
+  document.querySelectorAll('.post').forEach(p => p.addEventListener('click', () => abrePost(p.dataset.id, p)));
+  document.querySelectorAll('[data-abre]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrePost(a.dataset.abre, a); }));
+
+  // ---------- stories ----------
+  // O story da foto: apresentação + enquete que leva ao destaque certo.
+  const ENQUETE = [['Arquitetura', 'arquitetura', 'ruler'], ['Vendo imóveis', 'corretor', 'house'], ['Toco obra', 'obra', 'helmet'], ['Interiores', 'interiores', 'sofa'], ['Crio conteúdo', 'conteudo', 'clap'], ['Tenho uma empresa', 'empresa', 'code']];
+  const STORY_AMANDA = { id: 'amanda', nome: '', quadros: [
+    { tipo: 'foto', html: `<div class="por-cima"><span class="k">Oi! 👋</span><h2 class="t">Eu sou a <i>Amanda.</i></h2><p>Eu ensino IA pra colocar suas ideias em prática e seu negócio em movimento.</p></div>` },
+    { tipo: 'enquete', bg: G.todo, html: `<span class="k">Rapidinho</span><h2 class="t">Me conta uma <i>coisa:</i></h2><div class="enquete" role="group" aria-label="O que você faz?"><b>O que você faz?</b>${ENQUETE.map(([r, id, i]) => `<button type="button" data-vai="${id}">${ico(i)}${r}</button>`).join('')}</div>`, parado: true }
+  ]};
+  const storyDe = x => ({ id: x.id, nome: x.destaque || '', quadros: [
+    { bg: x.escuro ? '#121212' : x.claro ? G.todo : x.bg, html: `<svg class="i grande-ico"><use href="#i-${x.icone}"/></svg><span class="k">${x.k}</span><h2 class="t">${x.t}</h2><p>${x.desc}</p>`, link: x }
+  ]});
+  const SEQ = [STORY_AMANDA, ...DEST.map(storyDe)];
+  const stories = $('stories'), tela = $('tela'), quadro = $('quadro'), progresso = $('progresso');
+  let si = 0, qi = 0, t0 = 0, gasto = 0, pausado = false, raf = 0;
+  const DURA = 6000;
+
+  function abreStory(idx) {
+    si = idx; qi = 0;
+    stories.classList.add('on'); document.documentElement.classList.add('travada');
+    mostra();
+  }
+  function fechaStory() {
+    cancelAnimationFrame(raf); stories.classList.remove('on'); document.documentElement.classList.remove('travada');
+    if (si === 0 || SEQ[si]) { if (si >= 0) marcaVisto(); }
+  }
+  function marcaVisto() {
+    $('anel').classList.add('visto');
+    try { sessionStorage.setItem('st-visto', '1'); } catch {}
+  }
+  function mostra() {
+    const s = SEQ[si], q = s.quadros[qi];
+    $('s-nome').textContent = s.nome ? '· ' + s.nome : '· agora';
+    progresso.innerHTML = s.quadros.map((_, n) => `<span><i style="width:${n < qi ? 100 : 0}%"></i></span>`).join('');
+    const fundo = q.tipo === 'foto' ? '' : ` style="background:${q.bg}"`;
+    quadro.innerHTML = `<div class="quadro${q.tipo === 'foto' ? ' foto' : ''}"${fundo}>${q.tipo === 'foto' ? `<img src="${FOTO}" alt="Amanda Moita">` : ''}${q.html}</div>` +
+      (q.link ? `<a class="adesivo" href="${q.link.href}">${ico('link')}${q.link.cta.toUpperCase()}</a>` : '');
+    $('legenda-s').hidden = !!q.link || q.tipo === 'enquete';
+    quadro.querySelectorAll('[data-vai]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation(); b.classList.add('escolhido');
+      setTimeout(() => { const n = SEQ.findIndex(s => s.id === b.dataset.vai); if (n > 0) { si = n; qi = 0; mostra(); } }, calmo ? 0 : 420);
+    }));
+    gasto = 0; t0 = performance.now(); pausado = false;
+    cancelAnimationFrame(raf); if (!q.parado && !calmo) raf = requestAnimationFrame(roda);
+    if (si === 0) marcaVisto();
+    document.querySelectorAll(`.dest[data-st="${s.id}"]`).forEach(d => d.classList.add('visto'));
+  }
+  function roda(agora) {
+    if (!pausado) {
+      const p = Math.min(1, (gasto + agora - t0) / DURA);
+      const barra = progresso.children[qi]?.firstChild; if (barra) barra.style.width = (p * 100) + '%';
+      if (p >= 1) return proximo();
+    }
+    raf = requestAnimationFrame(roda);
+  }
+  function proximo() {
+    const s = SEQ[si];
+    if (qi < s.quadros.length - 1) { qi++; return mostra(); }
+    if (si < SEQ.length - 1) { si++; qi = 0; return mostra(); }
+    fechaStory();
+  }
+  function anterior() {
+    if (qi > 0) { qi--; return mostra(); }
+    if (si > 0) { si--; qi = SEQ[si].quadros.length - 1; return mostra(); }
+    mostra();
+  }
+  function pausa(on) {
+    if (on && !pausado) { pausado = true; gasto += performance.now() - t0; }
+    else if (!on && pausado) { pausado = false; t0 = performance.now(); }
+  }
+  let segurou = 0, xIni = 0, yIni = 0, arrastou = false;
+  tela.addEventListener('pointerdown', e => { xIni = e.clientX; yIni = e.clientY; segurou = Date.now(); pausa(true); });
+  tela.addEventListener('pointerup', e => {
+    pausa(false);
+    const dy = e.clientY - yIni, dx = e.clientX - xIni;
+    if (dy > 90 && Math.abs(dx) < 80) { arrastou = true; return fechaStory(); }                    // arrastar pra baixo fecha
+    if (Math.abs(dx) > 60) { arrastou = true; return dx < 0 ? (si < SEQ.length - 1 ? (si++, qi = 0, mostra()) : fechaStory()) : (si > 0 ? (si--, qi = 0, mostra()) : mostra()); }
+  });
+  tela.addEventListener('pointercancel', () => pausa(false));
+  const toque = f => () => { if (arrastou) { arrastou = false; return; } if (Date.now() - segurou < 350) f(); };
+  $('avanca').addEventListener('click', toque(proximo));
+  $('volta').addEventListener('click', toque(anterior));
+  $('fecha-st').addEventListener('click', e => { e.stopPropagation(); fechaStory(); });
+  document.addEventListener('keydown', e => {
+    if (stories.classList.contains('on')) { if (e.key === 'Escape') fechaStory(); if (e.key === 'ArrowRight') proximo(); if (e.key === 'ArrowLeft') anterior(); }
+    else if (veu.classList.contains('on') && e.key === 'Escape') fechaPost();
+  });
+  $('anel').addEventListener('click', () => abreStory(0));
+  document.querySelectorAll('.dest').forEach(d => d.addEventListener('click', () => abreStory(SEQ.findIndex(s => s.id === d.dataset.st))));
+
+  try { if (sessionStorage.getItem('st-visto') === '1') $('anel').classList.add('visto'); } catch {}
+  // Link direto por público: ?p=corretor abre o story daquele curso
+  const apelidos = { arquiteta: 'arquitetura', arquiteto: 'arquitetura', imobiliaria: 'corretor', corretora: 'corretor', imoveis: 'corretor', construcao: 'obra', construtora: 'obra', reels: 'conteudo', criador: 'conteudo', gratis: 'aula', negocio: 'empresa' };
+  let p = (new URLSearchParams(location.search).get('p') || '').toLowerCase(); p = apelidos[p] || p;
+  const n = SEQ.findIndex(s => s.id === p);
+  if (n > 0) setTimeout(() => abreStory(n), 500);
+})();
+</script>
+</body>
+</html>
